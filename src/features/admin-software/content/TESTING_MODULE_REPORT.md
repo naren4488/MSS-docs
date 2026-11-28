@@ -1,6 +1,8 @@
 # Module status and testing report
 
-**Updated:** 28 Nov 2026 (Site checklist (0270):
+**Updated:** 28 Nov 2026 (Commercial ACDB = MCCB panel (no migration): `hr/ck_checklist.sh` now 23/23. CK21 commercial job with no MCCB panel in stock: line "ACDB 3 phase (MCCB panel)", not matched to the home ACDB 3 phase box; CK22 MCCB panel stock item added: matched; CK23 the same job as residential: ACDB 3 phase box. Re-run `m_sysmat` 16/16, `sv_forms` 18/18, `kt_kits` 18/18.
+
+Site checklist (0270):
 - New `hr/ck_checklist.sh` 20/20. It covers: the automatic kit by type / phase / kW; no survey (DC split in half, System lengths, no members); with the survey (Waaree not Adani, the inverter, DC + 21 / − 19 to the + / − wires, AC 25 m, 3 pits × 2 m rod to the 2 m rod, 6 sq mm wire, phase-matched ACDB / net / solar meters, legs 4 × 6 / 4 × 8 ft to the 75×75 leg, rafter 48 ft, the C-channel purlin); kit lines (the System's rod wins, cement bought to site); line order; 0 to pick; another kit chosen; customer panels as a record without a stock item; edit (edited, added, 1 to pick); unknown origin 422; approve + dispatch cutting the DC (+) roll 100 → 79; no rebuild after approval (409).
 - New `hr/ck_ui_setup.sh` + `pw/ck_ui.mjs` 13/13 at 1440 and 390: the Site checklist title and kit choice, origins and matched stock items, members as feet, kit / bought-to-site lines, edit (Kit · edited, Added + pick a stock item, count), make again with the 3 kW kit after the confirm.
 - Re-run on the final build: `sv_forms` 18/18, `kt_kits` 18/18, `m_sysmat` 16/16, `p9_survey` 16/16, `sr_survey_rules` 20/20, `rc_rolls_flow` 12/12, `rl_rolls` 15/15, `sp_spec` 20/20, `it_types` 18/18. `hr/r5_material.sh` / `pw/r5_material_ui.mjs` (the old material list) are out of date: they need MSS's old test project, and `ck_*` covers the flow now. 0270 down checked in a rolled-back transaction. Kit templates (0269):

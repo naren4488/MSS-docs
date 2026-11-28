@@ -1,6 +1,8 @@
 # Mahi Solar — Modules, features and APIs
 
-**Updated:** 28 Nov 2026 (**Site checklist (28 Nov, owner, migration 0270; items plan step f)**:
+**Updated:** 28 Nov 2026 (**Commercial ACDB = MCCB panel (28 Nov, owner Q1)**: on a commercial job the site checklist's ACDB line reads "(MCCB panel)" and matches only a stock item named or modelled MCCB; home jobs never take it. No migration.
+
+**Site checklist (28 Nov, owner, migration 0270; items plan step f)**:
 - The project's Material tab now shows the **Site checklist**. **Make the checklist** builds it from three sources:
   - **the System:** panels, inverters, batteries, AC / DC cable, earthing wire, earthing rods (the System's rod length), ACDB / DCDB, net meter + solar meter;
   - **the site survey:** its measured lengths win (DC (+) and (−) apart; without a survey the System's DC length is split in half), the pits set the number of rods, structure members come as pieces × length in feet (legs from the heights, rafter / purlin / support measured), and the commercial cable tray / walkway lengths;
