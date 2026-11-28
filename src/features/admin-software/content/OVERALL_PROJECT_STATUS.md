@@ -1,6 +1,16 @@
 # Mahi Solar — Modules, features and APIs
 
-**Updated:** 28 Nov 2026 (**Rolls follow the stock (28 Nov, owner, migration 0267; items plan step c2)**:
+**Updated:** 28 Nov 2026 (**Site survey forms per type (28 Nov, owner, migration 0268; items plan step d)**:
+- **The form follows the System type.** The survey card says "Residential form", "Commercial form" or "Off-grid form".
+- **Every form:**
+  - front and rear structure heights, filled from the System;
+  - front and rear legs are as long as those heights (shown, not typed);
+  - rafter, purlin, support (C-channel) and other pieces have their own length in feet, measured on site, with the number of pieces;
+  - DC (+) and DC (−) are two cable lines, measured apart;
+  - when the survey is signed, the two DC lengths add up to the System's DC cable, and the heights go to the System.
+- **Commercial form adds:** roof type (RCC / tin shed / ground), shed purlin spacing, cable tray route and walkway lengths, LT panel location, transformer kVA and sanctioned load.
+- **Off-grid form adds:** battery location, rack / stand, backup hours wanted, the load list (appliance, watts, how many, hours a day, with the kWh-a-day total) and the old inverter / battery to remove.
+- The print shows the heights, the feet lengths and the type's own box. **Rolls follow the stock (28 Nov, owner, migration 0267; items plan step c2)**:
 - **PO goods receipt.** A line of an item kept in rolls asks "Rolls that came in" (e.g. "500, 295, 48"). It shows their sum against what is taken in, red when they differ, and each length becomes a roll R-001 …. It can be left empty and the rolls added later. The older receipt against a bill takes `roll_lengths` too (API).
 - **Site issue.** The Issue drawer has "Cut from" on a rolled item: pick a roll, or let the system pick.
 - **Return from a site.** It comes back as a cut roll C-001 … of the length returned.

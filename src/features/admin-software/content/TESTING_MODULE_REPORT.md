@@ -1,6 +1,9 @@
 # Module status and testing report
 
-**Updated:** 28 Nov 2026 (Rolls in the flows (0267):
+**Updated:** 28 Nov 2026 (Survey forms per type (0268):
+- New `hr/sv_forms.sh` 18/18. It covers: the form type from the System; heights from the System; legs following the heights (a typed leg length is replaced); measured rafter / purlin / support lengths; DC (+) / (−) apart; the old `dc` kind, a negative length, an unknown roof type and load hours above 24 refused (422); signing sums DC into the System and writes the heights; the commercial fields with 0 / empty clearing; the off-grid fields and load list (a nameless load refused, omitted lines kept); the print per type.
+- New `hr/sv_ui_setup.sh` + `pw/sv_forms_ui.mjs` 17/17 at 1440 and 390: the three forms, locked leg lengths following a changed height, DC (+) / (−) lines, the commercial box, the load list with its kWh total, summaries, saved values, no sideways scroll.
+- Updated for the new shapes: `hr/m_sysmat.sh` 16/16 (survey DC as + 21 / − 20) and `hr/r2_site_survey.sh` (lines in feet, DC + / −; it needs an MSS project without a survey, which the test DB doesn't have now). Re-run: `p9_survey` 16/16, `sr_survey_rules` 20/20, `sk_shared_system` 31/32 (SK15 is the known miss from the 19 Nov lock). 0268 down checked in a rolled-back transaction. Rolls in the flows (0267):
 - New `hr/rc_rolls_flow.sh` 12/12. It covers: GRN roll lengths that must add up (422), refused on an item not kept in rolls, and 3 rolls in; the exact roll used whole; the shortest roll long enough cut; the picked roll cut; over-stock 409; a used-up pick 422; a return as C-001; rolls = stock; other ways out (a direct stock drop) cut by the rule, including several whole rolls.
 - New `pw/rc_ui.mjs` 8/8 at 1440 and 390 (receive form rolls box + sum check, issue roll picker cuts the picked roll).
 - Re-run: `rl_rolls` 15/15, `sp_spec` 20/20, `a1a3_stock_rates` 42/42, `ca2_stock` 16/16, `a2_sales` 75/75, `d1_purchase_orders` 71/71, `b2_purchases` 73/74 and `d2_sale_orders` 78/79 (the same two old misses, B235 and S72). Rolls (0266): new `hr/rl_rolls.sh` 15/15 covers:
