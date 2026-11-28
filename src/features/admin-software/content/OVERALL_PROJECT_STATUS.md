@@ -1,6 +1,14 @@
 # Mahi Solar — Modules, features and APIs
 
-**Updated:** 28 Nov 2026 (**Site survey forms per type (28 Nov, owner, migration 0268; items plan step d)**:
+**Updated:** 28 Nov 2026 (**Kit templates like quotation templates (28 Nov, owner, migration 0269; items plan step e)**:
+- **Settings → Kit templates** has Residential / Commercial / Off-grid tabs with counts, like the quotation templates. Each template is a card with Edit and **Copy** ("Copy of …").
+- A template has a name, type, kW, phase, notes and Active. Quantities are fixed: no formulas.
+- **Each line** is one of:
+  - a stock item: its name, item type, part and unit come with it;
+  - an item type (and part) without a stock item, e.g. "Earthing rod 2 m", which the checklist matches to stock later;
+  - something **bought to the site** (rodi, bajri, cement …), not stocked.
+- Item types not used on kits (e.g. connection kit) and tools can't go on a kit.
+- The live test kit's lines take their item types from their stock items when 0269 runs. **Site survey forms per type (28 Nov, owner, migration 0268; items plan step d)**:
 - **The form follows the System type.** The survey card says "Residential form", "Commercial form" or "Off-grid form".
 - **Every form:**
   - front and rear structure heights, filled from the System;

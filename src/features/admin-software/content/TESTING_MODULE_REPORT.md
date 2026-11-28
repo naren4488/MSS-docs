@@ -1,6 +1,9 @@
 # Module status and testing report
 
-**Updated:** 28 Nov 2026 (Survey forms per type (0268):
+**Updated:** 28 Nov 2026 (Kit templates (0269):
+- New `hr/kt_kits.sh` 18/18. It covers: save with type / kW / phase / notes; a stock line taking its name, type, part and unit; an item-type-only line taking the type's unit; a line with nothing else bought to the site; refused (422): unknown type, quantity 0, unknown source, a type not used on kits, a part of another type, a part without a type, a tool, an empty line; copy; edit to commercial and inactive; the type filter; the 0269 fill replayed.
+- New `pw/kt_ui.mjs` 11/11 at 1440 and 390: type tabs with counts, a line from the stock search (description and type filled), a type + part line with the type's unit, a bought-to-site line, the card text, copy, and the copy edited into a commercial kit.
+- 0269 down checked in a rolled-back transaction. Survey forms per type (0268):
 - New `hr/sv_forms.sh` 18/18. It covers: the form type from the System; heights from the System; legs following the heights (a typed leg length is replaced); measured rafter / purlin / support lengths; DC (+) / (−) apart; the old `dc` kind, a negative length, an unknown roof type and load hours above 24 refused (422); signing sums DC into the System and writes the heights; the commercial fields with 0 / empty clearing; the off-grid fields and load list (a nameless load refused, omitted lines kept); the print per type.
 - New `hr/sv_ui_setup.sh` + `pw/sv_forms_ui.mjs` 17/17 at 1440 and 390: the three forms, locked leg lengths following a changed height, DC (+) / (−) lines, the commercial box, the load list with its kWh total, summaries, saved values, no sideways scroll.
 - Updated for the new shapes: `hr/m_sysmat.sh` 16/16 (survey DC as + 21 / − 20) and `hr/r2_site_survey.sh` (lines in feet, DC + / −; it needs an MSS project without a survey, which the test DB doesn't have now). Re-run: `p9_survey` 16/16, `sr_survey_rules` 20/20, `sk_shared_system` 31/32 (SK15 is the known miss from the 19 Nov lock). 0268 down checked in a rolled-back transaction. Rolls in the flows (0267):
