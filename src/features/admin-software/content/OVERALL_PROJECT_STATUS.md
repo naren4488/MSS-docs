@@ -1,6 +1,15 @@
 # Mahi Solar — Modules, features and APIs
 
-**Updated:** 28 Nov 2026 (**Kit templates like quotation templates (28 Nov, owner, migration 0269; items plan step e)**:
+**Updated:** 28 Nov 2026 (**Site checklist (28 Nov, owner, migration 0270; items plan step f)**:
+- The project's Material tab now shows the **Site checklist**. **Make the checklist** builds it from three sources:
+  - **the System:** panels, inverters, batteries, AC / DC cable, earthing wire, earthing rods (the System's rod length), ACDB / DCDB, net meter + solar meter;
+  - **the site survey:** its measured lengths win (DC (+) and (−) apart; without a survey the System's DC length is split in half), the pits set the number of rods, structure members come as pieces × length in feet (legs from the heights, rafter / purlin / support measured), and the commercial cable tray / walkway lengths;
+  - **a kit template:** the same type and phase, nearest kW at or below, or one picked from the list. A kit line of a type already given by the System or survey (e.g. its rod) is left out, so the System wins.
+- **Stock matching.** Every line is matched to a stock item by item type + part + brand + size, plus the phase (ACDB, meters) and the section of a member (75×75 leg, not 72×72; C-channel purlin, not box pipe). Earthing rod 2 m picks the 2 m rod, and 6 sq mm wire the 6 sq mm item.
+- **Each line shows** where it came from (System / Survey / Kit / Added) and "edited" when changed. A line with no stock item shows "pick a stock item", and the card counts them.
+- **Customer or sub-vendor lines** stay as a record, with no stock item.
+- **Make again** asks first when lines were edited or added.
+- Approve, dispatch (stock out; a rolled item's roll is cut) and reconcile work as before. **Kit templates like quotation templates (28 Nov, owner, migration 0269; items plan step e)**:
 - **Settings → Kit templates** has Residential / Commercial / Off-grid tabs with counts, like the quotation templates. Each template is a card with Edit and **Copy** ("Copy of …").
 - A template has a name, type, kW, phase, notes and Active. Quantities are fixed: no formulas.
 - **Each line** is one of:
