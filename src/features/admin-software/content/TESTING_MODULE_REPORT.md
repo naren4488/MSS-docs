@@ -1,6 +1,9 @@
 # Module status and testing report
 
-**Updated:** 28 Nov 2026 (Rolls (0266): new `hr/rl_rolls.sh` 15/15 covers:
+**Updated:** 28 Nov 2026 (Rolls in the flows (0267):
+- New `hr/rc_rolls_flow.sh` 12/12. It covers: GRN roll lengths that must add up (422), refused on an item not kept in rolls, and 3 rolls in; the exact roll used whole; the shortest roll long enough cut; the picked roll cut; over-stock 409; a used-up pick 422; a return as C-001; rolls = stock; other ways out (a direct stock drop) cut by the rule, including several whole rolls.
+- New `pw/rc_ui.mjs` 8/8 at 1440 and 390 (receive form rolls box + sum check, issue roll picker cuts the picked roll).
+- Re-run: `rl_rolls` 15/15, `sp_spec` 20/20, `a1a3_stock_rates` 42/42, `ca2_stock` 16/16, `a2_sales` 75/75, `d1_purchase_orders` 71/71, `b2_purchases` 73/74 and `d2_sale_orders` 78/79 (the same two old misses, B235 and S72). Rolls (0266): new `hr/rl_rolls.sh` 15/15 covers:
 - rolls only on metre / foot items;
 - no roll without stock, and not more than the stock;
 - auto and own roll numbers;

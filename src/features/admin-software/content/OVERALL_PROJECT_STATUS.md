@@ -1,6 +1,10 @@
 # Mahi Solar — Modules, features and APIs
 
-**Updated:** 28 Nov 2026 (**Rolls and lengths (28 Nov, owner, migration 0266; items plan step c1)**:
+**Updated:** 28 Nov 2026 (**Rolls follow the stock (28 Nov, owner, migration 0267; items plan step c2)**:
+- **PO goods receipt.** A line of an item kept in rolls asks "Rolls that came in" (e.g. "500, 295, 48"). It shows their sum against what is taken in, red when they differ, and each length becomes a roll R-001 …. It can be left empty and the rolls added later. The older receipt against a bill takes `roll_lengths` too (API).
+- **Site issue.** The Issue drawer has "Cut from" on a rolled item: pick a roll, or let the system pick.
+- **Return from a site.** It comes back as a cut roll C-001 … of the length returned.
+- **Every other way out** (sale delivery, scrap, write-off, debit note, adjustment …) cuts the rolls automatically, so the rolls never hold more than the warehouse stock. The rule: the picked roll first, then a roll of exactly that length, else the shortest roll that is long enough (the rest stays as a shorter roll), else whole rolls from the shortest up. **Rolls and lengths (28 Nov, owner, migration 0266; items plan step c1)**:
 - **Rolls.** A stock item issued in metres or feet can be marked **Kept in rolls** (on the form). Its details then have a **Rolls** box:
   - each roll shows its number (R-001 … or your own), its starting length and the length left;
   - **Add roll** records a roll received, **Measure** records what is left (0 = used up), **Remove** deletes a mistake;
