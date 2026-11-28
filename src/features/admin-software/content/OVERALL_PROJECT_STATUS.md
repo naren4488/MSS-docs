@@ -1,6 +1,15 @@
 # Mahi Solar — Modules, features and APIs
 
-**Updated:** 28 Nov 2026 (**Stock items say what they are (28 Nov, owner, migration 0265; items plan step b)**: the stock item form has a new "What it is" box. It holds:
+**Updated:** 28 Nov 2026 (**Rolls and lengths (28 Nov, owner, migration 0266; items plan step c1)**:
+- **Rolls.** A stock item issued in metres or feet can be marked **Kept in rolls** (on the form). Its details then have a **Rolls** box:
+  - each roll shows its number (R-001 … or your own), its starting length and the length left;
+  - **Add roll** records a roll received, **Measure** records what is left (0 = used up), **Remove** deletes a mistake;
+  - the box shows the total in rolls against the stock, and warns when part of the stock is not in a roll, or when the rolls hold more than the stock.
+  - Rolls can't hold more than the warehouse stock, and the tick can't be removed while rolls are in stock.
+  - The stock list shows "Rolls: 1 × 500, 1 × 295, 1 × 48 m" under the name.
+  - The owner's wire and cable are marked kept in rolls.
+- **The same item in two lengths is one stock item per length** (owner: LA and earthing rod come in 1 m and 2 m). The item details show the same item in its other sizes with their stock. "Earthing rod" became **Earthing rod 1 m** and "Lightning arrestor (LA)" became **Lightning arrestor 1 m**.
+- Next (c2): goods receipt asks the roll lengths, dispatch picks or cuts a roll, a return comes back as a cut roll. **Stock items say what they are (28 Nov, owner, migration 0265; items plan step b)**: the stock item form has a new "What it is" box. It holds:
 - the Item type, from Settings, limited to types used in stock;
 - its part (e.g. structure → leg, earthing kit → rod, DC cable → +);
 - a brand from that type's own brand list;
