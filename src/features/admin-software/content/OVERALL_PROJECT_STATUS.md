@@ -1,6 +1,8 @@
 # Mahi Solar — Modules, features and APIs
 
-**Updated:** 29 Nov 2026 (**Kits for commercial and off-grid (29 Nov, owner, migration 0272)**: six kit templates, one per quotation template size: 15 / 30 / 70 / 90 kW 3-phase commercial (34 lines each) and 3 / 5 kW off-grid, 1 phase (29 lines each). They hold small parts only, sized from the 5 kW kit by panel count, and are made for MSS on the next deploy. Full tables and the sizing rules are in `docs/ITEMS_KITS_SITE_CHECKLIST_PLAN.md` §11; quantities still to be checked by the owner.
+**Updated:** 29 Nov 2026 (**Kit templates page with an older API (29 Nov)**: until the backend deploy (0269), the API sends no kit type, and the page showed no kits at all. A kit with no type now shows as residential, as 0269 will fill it.
+
+**Kits for commercial and off-grid (29 Nov, owner, migration 0272)**: six kit templates, one per quotation template size: 15 / 30 / 70 / 90 kW 3-phase commercial (34 lines each) and 3 / 5 kW off-grid, 1 phase (29 lines each). They hold small parts only, sized from the 5 kW kit by panel count, and are made for MSS on the next deploy. Full tables and the sizing rules are in `docs/ITEMS_KITS_SITE_CHECKLIST_PLAN.md` §11; quantities still to be checked by the owner.
 
 **Quotation templates fit the site checklist (29 Nov, owner, migration 0271)**: every template's earthing kit now says its rod length (1 m residential / off-grid, 2 m commercial; the commercial "electrode 3 mtr" text is 2 mtr). Apollo is the usual structure: each Tata leg / rafter pipe stock item gets an Apollo twin (no stock), a template now writes Apollo on the System too, and a System with no structure brand counts as Apollo in the checklist. Off-grid jobs get no net / solar meter on the checklist (ACDB / DCDB kept). Kits: the auto kit already skips a kit of the other phase; real kits for other sizes, commercial and off-grid are still to be added in Settings → Kit templates.
 

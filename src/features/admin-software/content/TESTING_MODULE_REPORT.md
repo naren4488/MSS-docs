@@ -1,6 +1,8 @@
 # Module status and testing report
 
-**Updated:** 29 Nov 2026 (Kits for commercial and off-grid (0272), checked on the test DB in a rolled-back transaction:
+**Updated:** 29 Nov 2026 (Kit templates page fix (29 Nov): a kit with no system_type (API before 0269) is shown as residential. Type check and lint pass; the old API response (id, name, kw, phase, is_active, lines) was checked against the page.
+
+Kits for commercial and off-grid (0272), checked on the test DB in a rolled-back transaction:
 - Without the MSS stock list it only gives a notice and makes no kits.
 - With the 34 items loaded it makes 6 kits (commercial 34 lines, off-grid 29), mid clamps 52 / 102 / 238 / 306 / 8 / 14, units from the stock items, all from the warehouse.
 - Run again, it makes no duplicates. Down removes all 6.
