@@ -1,6 +1,13 @@
 # Module status and testing report
 
-**Updated:** 29 Nov 2026 (Docs only: the items plan became the feature guide `docs/ITEMS_KITS_SITE_CHECKLIST.md`, which has a Tests section listing every suite for the feature. No code change, no test run.
+**Updated:** 29 Nov 2026 (Required details on stock items, 0273: new `hr/sr_required.sh` 21/21 and `pw/sr_ui.mjs` 14/14 at 1440 and 390. Docs only: the items plan became the feature guide `docs/ITEMS_KITS_SITE_CHECKLIST.md`, which has a Tests section listing every suite for the feature. No code change, no test run.
+
+Required details on stock items (0273, 29 Nov):
+- New `hr/sr_required.sh` 21/21: panel without watts / in kW / without DCR refused with its message; panel with Wp + DCR saved, other details trimmed; inverter without phase refused, kW + phase saved; battery without Ah refused; AC cable without cores refused; DC (+) without sq mm refused, named by its part; leg without section refused; base plate, ACDB and an item without a type need nothing; an edit dropping DCR refused, an edit without spec allowed; search finds other details; over 500 characters refused.
+- New `pw/sr_ui.mjs` 14/14 at 1440 and 390: panel sets unit Wp, two fields marked \*, the missing note; the name follows type → brand → watts → DCR; save without DCR refused in the form (no item made); saved with the suggested name and other details; own name kept and the suggestion only offered, "Use this name" fills it; edit: changing watts offers a new name without changing it, clearing DCR refuses the save; no sideways scroll; no page errors.
+- Updated for the new rule: `hr/sp_spec.sh` 20/20 (SP12 sends DCR), `pw/sp_ui.mjs` 10/10 at both widths (U02: panel unit set to Wp by the type; the leg gets its section), `hr/ck_checklist.sh` 29/29 and `hr/ck_ui_setup.sh` (test panels 550 Wp DCR, inverter 5 kW 1 phase, DC wires 4 sq mm, AC cable 2 core).
+- Re-run: `kt_kits` 18/18, `m_sysmat` 16/16, `sv_forms` 18/18. Migration 0273 applied on the test DB start.
+
 
 Kits on Templates + Add kit (29 Nov):
 - `hr/ck_checklist.sh` 29/29 (new CK27–29: add kit adds clamps 8 as a Kit line, other lines kept; same kit again adds up to 16 on one line; approved checklist 409, unknown kit 422).
