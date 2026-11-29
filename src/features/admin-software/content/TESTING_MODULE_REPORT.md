@@ -1,6 +1,8 @@
 # Module status and testing report
 
-**Updated:** 29 Nov 2026 (Kits on Templates + Add kit (29 Nov):
+**Updated:** 29 Nov 2026 (Docs only: the items plan became the feature guide `docs/ITEMS_KITS_SITE_CHECKLIST.md`, which has a Tests section listing every suite for the feature. No code change, no test run.
+
+Kits on Templates + Add kit (29 Nov):
 - `hr/ck_checklist.sh` 29/29 (new CK27–29: add kit adds clamps 8 as a Kit line, other lines kept; same kit again adds up to 16 on one line; approved checklist 409, unknown kit 422).
 - `pw/kt_ui.mjs` 15/15 at 1440 and 390 (new K00: the Settings link opens Templates → Kit templates, no Site Checklist tab, not in the Settings menu; K11–K13: View drawer with 3 lines, qty and source, no sideways scroll, Edit from the view).
 - `pw/ck_ui.mjs` 16/16 at both widths (new C14: no old Site Checklist card / Attach template, Stock sent to site kept; C15: Add kit on top gives 16 clamps on one line; C16 no sideways scroll).
