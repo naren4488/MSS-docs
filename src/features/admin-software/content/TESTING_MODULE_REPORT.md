@@ -1,6 +1,11 @@
 # Module status and testing report
 
-**Updated:** 29 Nov 2026 (Site survey with the System, print, signed pages, 0274: new `hr/sv_print.sh` 15/15 and `pw/sv_print_ui.mjs` 10/10 at 1440 and 390. Required details on stock items, 0273: new `hr/sr_required.sh` 21/21 and `pw/sr_ui.mjs` 14/14 at 1440 and 390. Docs only: the items plan became the feature guide `docs/ITEMS_KITS_SITE_CHECKLIST.md`, which has a Tests section listing every suite for the feature. No code change, no test run.
+**Updated:** 29 Nov 2026 (Survey drawer + A4 letterhead print: `hr/sv_print.sh` 16/16, `pw/sv_print_ui.mjs` 16/16 at 1440 and 390. Site survey with the System, print, signed pages, 0274: new `hr/sv_print.sh` 15/15 and `pw/sv_print_ui.mjs` 10/10 at 1440 and 390. Required details on stock items, 0273: new `hr/sr_required.sh` 21/21 and `pw/sr_ui.mjs` 14/14 at 1440 and 390. Docs only: the items plan became the feature guide `docs/ITEMS_KITS_SITE_CHECKLIST.md`, which has a Tests section listing every suite for the feature. No code change, no test run.
+
+Survey drawer and A4 letterhead print (29 Nov):
+- `hr/sv_print.sh` 16/16 (new SP03b: A4 page, letterhead name, GST, vendor line, page counter, client acknowledgment).
+- `pw/sv_print_ui.mjs` 16/16 at 1440 and 390 (new U03b drawer opens over the page; U06 typed lengths kept after adding a page; U08b–f Save draft closes, reopened values kept, untouched Cancel closes, typed Cancel asks, Discard closes).
+- The filled form saved as PDF in print mode: two A4 pages, letterhead on page 1, "Page 1 of 2".
 
 Site survey with the System, print, signed pages (0274, 29 Nov):
 - New `hr/sv_print.sh` 15/15: blank residential / off-grid / commercial forms (System rows to fill, battery and load list only off-grid, no net meter off-grid), unknown type 422; survey JSON has no old fields; print with details shows the client, the System's panel / inverter lines, AC cable default Ramsons 10 sq mm and Apollo structure as the app shows them, heights; a cable make / size sent is ignored; DC (+) shows the System's Polycab 4 sq mm and 22 m; two signed pages + one site photo, unknown kind 422; signing with a file adds a page; pages stay after signing (409); the signed survey sends 42 m to the System's DC cable, brand and size kept.
