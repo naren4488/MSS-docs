@@ -121,6 +121,9 @@ Full report: [test-reports/2026-11-14/README.md](./test-reports/2026-11-14/READM
 - **App:** `http://localhost:5173` (local) or the live site.
 - **Test data:** all business data was cleared on 12 Nov 2026, on production and locally. Logins, companies, settings, masters, the ledger list and employees remain. Start by creating a customer (address line 1 and state are required) and a project, then test with those.
 
+## UI fix 29 Nov 2026
+- Add new stock item → fill a field → Cancel: the "Discard what you filled in?" window showed behind the drawer. The shared confirm window and its backdrop now sit at z-[300], above drawers (z-[100]) and drawer menus (z-[200]). Typecheck + lint clean; check by hand: Stock → Add new stock item → type a name → Cancel → the window is on top and Discard / Keep work.
+
 ## Overall
 **About 85 % complete** (the average of the 17 modules below). Every module is built, reviewed once and covered by automatic tests. What's left: the decisions now being built, the access matrix, the teams design, the sheet import and real data, and a few placeholders.
 
