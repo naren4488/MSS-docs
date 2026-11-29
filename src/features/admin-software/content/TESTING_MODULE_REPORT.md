@@ -1,6 +1,12 @@
 # Module status and testing report
 
-**Updated:** 29 Nov 2026 (Templates for the site checklist (0271): `hr/ck_checklist.sh` now 26/26 — CK24 System without a structure brand takes the Apollo leg, not Tata; CK25 off-grid has no net / solar meter, ACDB kept; CK26 every template earthing kit has a rod length (commercial 2, others 1), no "electrode 3 mtr" left. New `pw/tq_apollo_ui.mjs` 6/6 at 1440 and 390 (data `hr/tf_setup.sh`): applying the residential template writes Apollo + rod 1 m on the empty System, the commercial one Apollo + rod 2 m. Apollo twin insert checked in a rolled-back transaction (skips a twin that exists, copies type / part / model / units, stock 0; down removes them). Re-run `pw/ck_ui.mjs` 13/13, `m_sysmat` 16/16, `sv_forms` 18/18, `kt_kits` 18/18, `it_types` 18/18.
+**Updated:** 29 Nov 2026 (Kits for commercial and off-grid (0272), checked on the test DB in a rolled-back transaction:
+- Without the MSS stock list it only gives a notice and makes no kits.
+- With the 34 items loaded it makes 6 kits (commercial 34 lines, off-grid 29), mid clamps 52 / 102 / 238 / 306 / 8 / 14, units from the stock items, all from the warehouse.
+- Run again, it makes no duplicates. Down removes all 6.
+- All 34 item names exist in live MSS stock (read-only check).
+
+Templates for the site checklist (0271): `hr/ck_checklist.sh` now 26/26 — CK24 System without a structure brand takes the Apollo leg, not Tata; CK25 off-grid has no net / solar meter, ACDB kept; CK26 every template earthing kit has a rod length (commercial 2, others 1), no "electrode 3 mtr" left. New `pw/tq_apollo_ui.mjs` 6/6 at 1440 and 390 (data `hr/tf_setup.sh`): applying the residential template writes Apollo + rod 1 m on the empty System, the commercial one Apollo + rod 2 m. Apollo twin insert checked in a rolled-back transaction (skips a twin that exists, copies type / part / model / units, stock 0; down removes them). Re-run `pw/ck_ui.mjs` 13/13, `m_sysmat` 16/16, `sv_forms` 18/18, `kt_kits` 18/18, `it_types` 18/18.
 
 Commercial ACDB = MCCB panel (no migration): `hr/ck_checklist.sh` now 23/23. CK21 commercial job with no MCCB panel in stock: line "ACDB 3 phase (MCCB panel)", not matched to the home ACDB 3 phase box; CK22 MCCB panel stock item added: matched; CK23 the same job as residential: ACDB 3 phase box. Re-run `m_sysmat` 16/16, `sv_forms` 18/18, `kt_kits` 18/18.
 
