@@ -1,6 +1,8 @@
 # Mahi Solar — Modules, features and APIs
 
-**Updated:** 28 Nov 2026 (**Commercial ACDB = MCCB panel (28 Nov, owner Q1)**: on a commercial job the site checklist's ACDB line reads "(MCCB panel)" and matches only a stock item named or modelled MCCB; home jobs never take it. No migration.
+**Updated:** 29 Nov 2026 (**Quotation templates fit the site checklist (29 Nov, owner, migration 0271)**: every template's earthing kit now says its rod length (1 m residential / off-grid, 2 m commercial; the commercial "electrode 3 mtr" text is 2 mtr). Apollo is the usual structure: each Tata leg / rafter pipe stock item gets an Apollo twin (no stock), a template now writes Apollo on the System too, and a System with no structure brand counts as Apollo in the checklist. Off-grid jobs get no net / solar meter on the checklist (ACDB / DCDB kept). Kits: the auto kit already skips a kit of the other phase; real kits for other sizes, commercial and off-grid are still to be added in Settings → Kit templates.
+
+**Commercial ACDB = MCCB panel (28 Nov, owner Q1)**: on a commercial job the site checklist's ACDB line reads "(MCCB panel)" and matches only a stock item named or modelled MCCB; home jobs never take it. No migration.
 
 **Site checklist (28 Nov, owner, migration 0270; items plan step f)**:
 - The project's Material tab now shows the **Site checklist**. **Make the checklist** builds it from three sources:
