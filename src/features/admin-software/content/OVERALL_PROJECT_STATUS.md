@@ -1,6 +1,8 @@
 # Mahi Solar — Modules, features and APIs
 
-**Updated:** 29 Nov 2026 (**Kit templates page with an older API (29 Nov)**: until the backend deploy (0269), the API sends no kit type, and the page showed no kits at all. A kit with no type now shows as residential, as 0269 will fill it.
+**Updated:** 29 Nov 2026 (**Kits on Templates, Add kit, old site checklist retired (29 Nov, owner)**: Kit templates moved from Settings to the Templates page (tab "Kit templates", in place of the old Site Checklist tab; `/settings/kit-templates` redirects to `/templates?tab=kit`). Each kit has a View drawer (type, size, phase, notes, every line with item type, qty, unit, source) with Edit and Copy. Project → Material: the Site checklist card has **Add kit** (pick a kit, its lines are added to the draft checklist; the same stock item from a kit adds up; no checklist yet = made with that kit; approved = refused). The old site checklist (Templates → Site Checklist, "Attach template", "Add item", per-line dispatch, the site-visit merge) is retired; "Stock sent to site" (on site, returns, sale bill) stays. Live had 0 old checklist templates and 0 old project lines. New API `POST /projects/{id}/material-plan/add-kit`.
+
+**Kit templates page with an older API (29 Nov)**: until the backend deploy (0269), the API sends no kit type, and the page showed no kits at all. A kit with no type now shows as residential, as 0269 will fill it.
 
 **Kits for commercial and off-grid (29 Nov, owner, migration 0272)**: six kit templates, one per quotation template size: 15 / 30 / 70 / 90 kW 3-phase commercial (34 lines each) and 3 / 5 kW off-grid, 1 phase (29 lines each). They hold small parts only, sized from the 5 kW kit by panel count, and are made for MSS on the next deploy. Full tables and the sizing rules are in `docs/ITEMS_KITS_SITE_CHECKLIST_PLAN.md` §11; quantities still to be checked by the owner.
 

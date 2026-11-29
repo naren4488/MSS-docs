@@ -1,6 +1,13 @@
 # Module status and testing report
 
-**Updated:** 29 Nov 2026 (Kit templates page fix (29 Nov): a kit with no system_type (API before 0269) is shown as residential. Type check and lint pass; the old API response (id, name, kw, phase, is_active, lines) was checked against the page.
+**Updated:** 29 Nov 2026 (Kits on Templates + Add kit (29 Nov):
+- `hr/ck_checklist.sh` 29/29 (new CK27–29: add kit adds clamps 8 as a Kit line, other lines kept; same kit again adds up to 16 on one line; approved checklist 409, unknown kit 422).
+- `pw/kt_ui.mjs` 15/15 at 1440 and 390 (new K00: the Settings link opens Templates → Kit templates, no Site Checklist tab, not in the Settings menu; K11–K13: View drawer with 3 lines, qty and source, no sideways scroll, Edit from the view).
+- `pw/ck_ui.mjs` 16/16 at both widths (new C14: no old Site Checklist card / Attach template, Stock sent to site kept; C15: Add kit on top gives 16 clamps on one line; C16 no sideways scroll).
+- New `pw/tpl_tabs_ui.mjs` 6/6 at both widths: quotation tab list, filter, edit drawer, Add Template; kit tab `?tab=kit`.
+- Migration 0272 applied on the test DB start (no MSS stock list there: notice only).
+
+Kit templates page fix (29 Nov): a kit with no system_type (API before 0269) is shown as residential. Type check and lint pass; the old API response (id, name, kw, phase, is_active, lines) was checked against the page.
 
 Kits for commercial and off-grid (0272), checked on the test DB in a rolled-back transaction:
 - Without the MSS stock list it only gives a notice and makes no kits.
