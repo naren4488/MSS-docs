@@ -27,6 +27,15 @@ export const SITE_DIAGRAM_PROJECTS: SiteDiagramProject[] = [
     status: "ready",
     summary: "Baseline + dense rooftop layouts (both locked)",
   },
+  {
+    id: "mahadev-plastic",
+    name: "Mahadev Plastic",
+    capacityKw: 108,
+    capacityLabel: "97–108 kW",
+    location: "17 × 30 m roof + 17 × 7.4 m adjacent roof",
+    status: "ready",
+    summary: "Baseline + dense rooftop layouts (both locked)",
+  },
 ];
 
 export function getSiteDiagramProject(id: string): SiteDiagramProject | undefined {

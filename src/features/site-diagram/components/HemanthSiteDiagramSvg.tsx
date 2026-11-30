@@ -459,7 +459,7 @@ export function HemanthSiteDiagramSvg({ layout, idPrefix, ariaLabel }: Props) {
   );
 }
 
-function SolarPanel({
+export function SolarPanel({
   x,
   y,
   width,
@@ -490,7 +490,7 @@ function SolarPanel({
   );
 }
 
-function CylinderShadow({
+export function CylinderShadow({
   cx,
   cy,
   r,
@@ -522,7 +522,7 @@ function CylinderShadow({
   );
 }
 
-function DimensionH({
+export function DimensionH({
   x1,
   x2,
   y,
@@ -566,7 +566,7 @@ function DimensionH({
   );
 }
 
-function DimensionV({
+export function DimensionV({
   x,
   y1,
   y2,

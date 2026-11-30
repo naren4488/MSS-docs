@@ -1,6 +1,7 @@
 import { Navigate, useParams } from "react-router-dom";
 import { getSiteDiagramProject } from "../lib/site-diagram-projects";
 import { HemanthTanwaniDiagramPage } from "./HemanthTanwaniDiagramPage";
+import { MahadevPlasticDiagramPage } from "./MahadevPlasticDiagramPage";
 import { MukeshKumawatDiagramPage } from "./MukeshKumawatDiagramPage";
 
 export function SiteDiagramProjectPage() {
@@ -16,6 +17,8 @@ export function SiteDiagramProjectPage() {
       return <MukeshKumawatDiagramPage />;
     case "hemanth-tanwani-90kw":
       return <HemanthTanwaniDiagramPage />;
+    case "mahadev-plastic":
+      return <MahadevPlasticDiagramPage />;
     default:
       return <Navigate replace to="/site-diagram" />;
   }
