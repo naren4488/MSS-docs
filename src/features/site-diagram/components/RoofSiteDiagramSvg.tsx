@@ -1,32 +1,19 @@
 import {
   BLOCK_H,
   BLOCK_W,
-  FROM_EAST,
-  FROM_WEST,
   JAIPUR_SHADOWS,
-  FROM_NORTH,
-  FROM_SOUTH,
-  PAD_GAP_NS,
-  SOUTH_WALL_SHADE,
-  SOUTH_WALL_SHADE_FT,
   PANEL_LONG,
   PANEL_SHORT,
-  ANNEX_H,
-  ANNEX_W,
-  ROOF_H,
-  TOTAL_H,
-  ROOF_W,
-  SITE_PAD,
   WALKWAY_MARGIN,
   WALKWAY_PATH,
   formatMm,
   formatPanelCapacityKw,
-  type MahadevSiteLayout,
-} from "../lib/build-mahadev-layout";
+  type RoofSiteLayout,
+} from "../lib/build-roof-layout";
 import { CylinderShadow, DimensionH, DimensionV, SolarPanel } from "./HemanthSiteDiagramSvg";
 
 type Props = {
-  layout: MahadevSiteLayout;
+  layout: RoofSiteLayout;
   idPrefix: string;
   ariaLabel?: string;
 };
@@ -72,7 +59,8 @@ function WalkStrip({ rect }: { rect: Rect }) {
   );
 }
 
-export function MahadevSiteDiagramSvg({ layout, idPrefix, ariaLabel }: Props) {
+export function RoofSiteDiagramSvg({ layout, idPrefix, ariaLabel }: Props) {
+  const { roofW: ROOF_W, roofH: ROOF_H, totalH: TOTAL_H, sitePad: SITE_PAD, southShade, southShadeFt } = layout.site;
   const pad = SITE_PAD;
   const ox = pad;
   const oy = pad;
@@ -85,12 +73,14 @@ export function MahadevSiteDiagramSvg({ layout, idPrefix, ariaLabel }: Props) {
   const viewY = -labelRoom * 0.4;
   const svgW = ROOF_W + pad * 2 + labelRoom * 2;
   const svgH = TOTAL_H + pad * 2 + labelRoom * 0.85;
-  const { roofPanels, rowStats, ewWalks, nsWalks, annex, annexWalks, cylinders, cylinderR } = layout;
+  const { roofPanels, rowStats, ewWalks, nsWalks, annex, annexWalks, emptyStrips, cylinders, cylinderR } = layout;
   const fsBlock = fs * 0.7;
   const roofClipId = `${idPrefix}-roof-clip`;
   const portraitPatternId = `${idPrefix}-panel-cells-portrait`;
   const landscapePatternId = `${idPrefix}-panel-cells-landscape`;
   const panelCount = roofPanels.length;
+  const refPad = cylinders[1] ?? cylinders[0];
+  const padsInOneLine = cylinders.length > 0 && cylinders.every((c) => Math.abs(c.x - cylinders[0].x) < 0.5);
 
   return (
     <svg
@@ -98,7 +88,10 @@ export function MahadevSiteDiagramSvg({ layout, idPrefix, ariaLabel }: Props) {
       viewBox={`${viewX} ${viewY} ${svgW} ${svgH}`}
       preserveAspectRatio="xMidYMid meet"
       role="img"
-      aria-label={ariaLabel ?? `Rooftop ${formatMm(ROOF_W)} by ${formatMm(ROOF_H)} with ${panelCount} panels and ${cylinders.length} exhausts`}
+      aria-label={
+        ariaLabel ??
+        `Rooftop ${formatMm(ROOF_W)} by ${formatMm(ROOF_H)} with ${panelCount} panels and ${cylinders.length} exhausts`
+      }
     >
       <text className="site-diagram-compass-label" x={ox + ROOF_W / 2} y={oy - pad * 0.72} textAnchor="middle" fontSize={fs * 1.5}>
         N
@@ -164,7 +157,7 @@ export function MahadevSiteDiagramSvg({ layout, idPrefix, ariaLabel }: Props) {
       <defs>
         <clipPath id={roofClipId}>
           <rect x={ox} y={oy} width={ROOF_W} height={ROOF_H} />
-          <rect x={annex.x} y={annex.y} width={annex.w} height={annex.h} />
+          {annex ? <rect x={annex.x} y={annex.y} width={annex.w} height={annex.h} /> : null}
         </clipPath>
         <pattern id={portraitPatternId} width={PANEL_SHORT / 6} height={PANEL_LONG / 12} patternUnits="userSpaceOnUse">
           <rect
@@ -187,7 +180,7 @@ export function MahadevSiteDiagramSvg({ layout, idPrefix, ariaLabel }: Props) {
       </defs>
 
       <rect className="site-diagram-roof" x={ox} y={oy} width={ROOF_W} height={ROOF_H} />
-      <rect className="site-diagram-roof" x={annex.x} y={annex.y} width={annex.w} height={annex.h} />
+      {annex ? <rect className="site-diagram-roof" x={annex.x} y={annex.y} width={annex.w} height={annex.h} /> : null}
 
       <g clipPath={`url(#${roofClipId})`}>
         {nsWalks.map((rect, i) => (
@@ -211,30 +204,45 @@ export function MahadevSiteDiagramSvg({ layout, idPrefix, ariaLabel }: Props) {
         strokeWidth={halo}
         paintOrder="stroke"
       >
-        Main roof · {formatMm(ROOF_W)} × {formatMm(ROOF_H)}
+        {annex ? "Main roof" : "Rooftop"} · {formatMm(ROOF_W)} × {formatMm(ROOF_H)}
       </text>
 
-      {/* Adjacent roof, south-east: width below, depth on the east side. */}
-      <DimensionH
-        x1={annex.x}
-        x2={annex.x + annex.w}
-        y={annex.y + annex.h + pad * 0.18}
-        label={`Adjacent roof · ${formatMm(ANNEX_W)}`}
-        fontSize={fsDim}
-        tick={tick}
-        halo={halo}
-        labelSide="below"
-      />
-      <DimensionV
-        x={ox + ROOF_W + pad * 0.28}
-        y1={annex.y}
-        y2={annex.y + annex.h}
-        label={formatMm(ANNEX_H)}
-        fontSize={fsDim}
-        tick={tick}
-        halo={halo}
-        labelSide="end"
-      />
+      {annex ? (
+        <>
+          {/* Adjacent roof: width below, depth on the east side. */}
+          <DimensionH
+            x1={annex.x}
+            x2={annex.x + annex.w}
+            y={annex.y + annex.h + pad * 0.18}
+            label={`Adjacent roof · ${formatMm(annex.w)}`}
+            fontSize={fsDim}
+            tick={tick}
+            halo={halo}
+            labelSide="below"
+          />
+          <DimensionV
+            x={ox + ROOF_W + pad * 0.28}
+            y1={annex.y}
+            y2={annex.y + annex.h}
+            label={formatMm(annex.h)}
+            fontSize={fsDim}
+            tick={tick}
+            halo={halo}
+            labelSide="end"
+          />
+        </>
+      ) : (
+        <DimensionH
+          x1={ox}
+          x2={ox + ROOF_W}
+          y={oy + ROOF_H + pad * 0.18}
+          label={formatMm(ROOF_W)}
+          fontSize={fsDim}
+          tick={tick}
+          halo={halo}
+          labelSide="below"
+        />
+      )}
       <DimensionV
         x={ox + ROOF_W + pad * 0.28}
         y1={oy}
@@ -290,37 +298,63 @@ export function MahadevSiteDiagramSvg({ layout, idPrefix, ariaLabel }: Props) {
         </g>
       ))}
 
-      {/* South parapet wall shade — unusable strip along the south wall. */}
-      <rect
-        className="site-diagram-shadows"
-        x={ox}
-        y={oy + ROOF_H - SOUTH_WALL_SHADE}
-        width={ROOF_W}
-        height={SOUTH_WALL_SHADE}
-      />
-      <text
-        className="site-diagram-area-label"
-        x={ox + ROOF_W * 0.28}
-        y={oy + ROOF_H - SOUTH_WALL_SHADE / 2}
-        textAnchor="middle"
-        dominantBaseline="middle"
-        fontSize={fsDim * 0.85}
-        stroke="#ffffff"
-        strokeWidth={halo}
-        paintOrder="stroke"
-      >
-        South wall shadow · {SOUTH_WALL_SHADE_FT} ft
-      </text>
-      <DimensionV
-        x={ox + ROOF_W * 0.72}
-        y1={oy + ROOF_H - SOUTH_WALL_SHADE}
-        y2={oy + ROOF_H}
-        label={formatMm(SOUTH_WALL_SHADE)}
-        fontSize={fsDim}
-        tick={tick}
-        halo={halo}
-        labelSide="end"
-      />
+      {emptyStrips.map((strip, i) => (
+        <g key={`${idPrefix}-empty-${i}`}>
+          <text
+            className="site-diagram-area-label"
+            x={strip.x + strip.w * 0.3}
+            y={strip.y + strip.h / 2}
+            textAnchor="middle"
+            dominantBaseline="middle"
+            fontSize={fsDim * 0.85}
+            stroke="#ffffff"
+            strokeWidth={halo}
+            paintOrder="stroke"
+          >
+            Empty space
+          </text>
+          <DimensionV
+            x={strip.x + strip.w * 0.72}
+            y1={strip.y}
+            y2={strip.y + strip.h}
+            label={formatMm(strip.h)}
+            fontSize={fsDim}
+            tick={tick}
+            halo={halo}
+            labelSide="end"
+          />
+        </g>
+      ))}
+
+      {southShade > 0 ? (
+        <>
+          {/* South parapet wall shade — unusable strip along the south wall. */}
+          <rect className="site-diagram-shadows" x={ox} y={oy + ROOF_H - southShade} width={ROOF_W} height={southShade} />
+          <text
+            className="site-diagram-area-label"
+            x={ox + ROOF_W * 0.28}
+            y={oy + ROOF_H - southShade / 2}
+            textAnchor="middle"
+            dominantBaseline="middle"
+            fontSize={fsDim * 0.85}
+            stroke="#ffffff"
+            strokeWidth={halo}
+            paintOrder="stroke"
+          >
+            South wall shadow · {southShadeFt} ft
+          </text>
+          <DimensionV
+            x={ox + ROOF_W * 0.72}
+            y1={oy + ROOF_H - southShade}
+            y2={oy + ROOF_H}
+            label={formatMm(southShade)}
+            fontSize={fsDim}
+            tick={tick}
+            halo={halo}
+            labelSide="end"
+          />
+        </>
+      ) : null}
 
       <g className="site-diagram-shadows" clipPath={`url(#${roofClipId})`}>
         {cylinders.map((block) =>
@@ -347,24 +381,24 @@ export function MahadevSiteDiagramSvg({ layout, idPrefix, ariaLabel }: Props) {
         />
       ))}
 
-      {/* West / east wall to the exhaust line, at pad 2. */}
-      {cylinders[1] ? (
+      {/* West / east wall to the exhaust line, at pad 2 (or pad 1). */}
+      {refPad ? (
         <>
           <DimensionH
             x1={ox}
-            x2={ox + FROM_WEST}
-            y={cylinders[1].cy}
-            label={formatMm(FROM_WEST)}
+            x2={refPad.x}
+            y={refPad.cy}
+            label={formatMm(refPad.x - ox)}
             fontSize={fsDim}
             tick={tick}
             halo={halo}
             labelSide="above"
           />
           <DimensionH
-            x1={ox + ROOF_W - FROM_EAST}
+            x1={refPad.x + BLOCK_W}
             x2={ox + ROOF_W}
-            y={cylinders[1].cy}
-            label={formatMm(FROM_EAST)}
+            y={refPad.cy}
+            label={formatMm(ox + ROOF_W - refPad.x - BLOCK_W)}
             fontSize={fsDim}
             tick={tick}
             halo={halo}
@@ -373,26 +407,25 @@ export function MahadevSiteDiagramSvg({ layout, idPrefix, ariaLabel }: Props) {
         </>
       ) : null}
 
-      {/* N–S gaps: north wall → pad 1, pad → pad, last pad → south wall. */}
-      {[
-        { y1: oy, h: FROM_NORTH },
-        ...cylinders.map((c, i) => ({
-          y1: c.y + BLOCK_H,
-          h: i === cylinders.length - 1 ? FROM_SOUTH : PAD_GAP_NS,
-        })),
-      ].map(({ y1, h }, i) => (
-        <DimensionV
-          key={`${idPrefix}-pad-gap-${i}`}
-          x={ox + FROM_WEST + BLOCK_W / 2}
-          y1={y1}
-          y2={y1 + h}
-          label={formatMm(h)}
-          fontSize={fsDim}
-          tick={tick}
-          halo={halo}
-          labelSide="end"
-        />
-      ))}
+      {/* N–S gaps along a single exhaust line: north wall → pad 1, pad → pad, last pad → south wall. */}
+      {padsInOneLine
+        ? [oy, ...cylinders.map((c) => c.y + BLOCK_H)].map((y1, i) => {
+            const y2 = i < cylinders.length ? cylinders[i].y : oy + ROOF_H;
+            return (
+              <DimensionV
+                key={`${idPrefix}-pad-gap-${i}`}
+                x={cylinders[0].x + BLOCK_W / 2}
+                y1={y1}
+                y2={y2}
+                label={formatMm(y2 - y1)}
+                fontSize={fsDim}
+                tick={tick}
+                halo={halo}
+                labelSide="end"
+              />
+            );
+          })
+        : null}
     </svg>
   );
 }

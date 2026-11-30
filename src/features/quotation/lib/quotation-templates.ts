@@ -44,6 +44,7 @@ export type QuotationTemplateId =
   | "commercial-70kw"
   | "commercial-90kw"
   | "commercial-mahadev-plastic"
+  | "commercial-amsons"
   | "offgrid"
   | "special-ritu-choudhary"
   | "special-lokesh-sharma";
@@ -287,6 +288,25 @@ export const QUOTATION_TEMPLATES: readonly QuotationTemplateMeta[] = [
     inverterKw: "100",
     moduleBrand: "Waaree Topcon Bifacial",
     customerName: "Mahadev Plastic",
+    address: "",
+  },
+  {
+    /** Site diagram "Amsons" → 65 × 590 Wp = 38.35 kWp. ₹26,500 / kW (₹10,16,275, rounded to ₹10,16,000). */
+    id: "commercial-amsons",
+    kind: "commercial",
+    label: "38.35 KW · 3PH",
+    description:
+      "Amsons · ₹10,16,000 · 65 × 590W Waaree Topcon · Polycab 40 KW · HT three phase · no subsidy",
+    capacity: "38.35 KW",
+    phase: "3PH",
+    projectAmount: "1016000",
+    centralSubsidy: "",
+    stateSubsidy: "",
+    panels: 65,
+    wp: 590,
+    inverterKw: "40",
+    moduleBrand: "Waaree Topcon Bifacial",
+    customerName: "Amsons",
     address: "",
   },
   {
@@ -761,7 +781,8 @@ export function createQuotationFromTemplate(
   const commercialAcBrand =
     templateId === "commercial-90kw" ||
     templateId === "commercial-70kw" ||
-    templateId === "commercial-mahadev-plastic"
+    templateId === "commercial-mahadev-plastic" ||
+    templateId === "commercial-amsons"
       ? ("Polycab" as const)
       : base.acCableBrand;
   const residentialMaterials = applyTemplateSizing(base.materialItems, template, language);
@@ -786,7 +807,9 @@ export function createQuotationFromTemplate(
           acCableBrand: commercialAcBrand,
           panelBrand: "Waaree" as const,
         }
-      : templateId === "commercial-70kw" || templateId === "commercial-mahadev-plastic"
+      : templateId === "commercial-70kw" ||
+          templateId === "commercial-mahadev-plastic" ||
+          templateId === "commercial-amsons"
         ? {
             acCableBrand: commercialAcBrand,
             panelBrand: "Waaree" as const,

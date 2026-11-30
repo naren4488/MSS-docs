@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { DiagramShellPane } from "../components/DiagramPane";
-import { MahadevSiteDiagramSvg } from "../components/MahadevSiteDiagramSvg";
+import { RoofSiteDiagramSvg } from "../components/RoofSiteDiagramSvg";
 import {
   CIRCLE_DIA_FT,
   CYLINDER_HEIGHT_LABEL,
@@ -58,7 +58,7 @@ function Pane({
         </>
       }
     >
-      <MahadevSiteDiagramSvg layout={layout} idPrefix={idPrefix} ariaLabel={`${PROJECT.name} ${title} rooftop panel layout`} />
+      <RoofSiteDiagramSvg layout={layout} idPrefix={idPrefix} ariaLabel={`${PROJECT.name} ${title} rooftop panel layout`} />
     </DiagramShellPane>
   );
 }

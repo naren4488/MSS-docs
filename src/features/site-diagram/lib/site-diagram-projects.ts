@@ -36,6 +36,15 @@ export const SITE_DIAGRAM_PROJECTS: SiteDiagramProject[] = [
     status: "ready",
     summary: "Baseline + dense rooftop layouts (both locked)",
   },
+  {
+    id: "amsons",
+    name: "Amsons",
+    capacityKw: 38,
+    capacityLabel: "38.35 kW",
+    location: "12 m E–W × 17 m N–S roof",
+    status: "ready",
+    summary: "One rooftop layout, E–W walk + middle empty gap (locked)",
+  },
 ];
 
 export function getSiteDiagramProject(id: string): SiteDiagramProject | undefined {
