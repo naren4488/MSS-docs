@@ -1,7 +1,9 @@
 import type { OfferLetterData, OfferLetterRecord } from "../types/offer-letter";
+import { SAVED_OFFER_LETTERS } from "./saved-offer-letters";
 
+/** Real-time only: the saved list is the letters kept in code. */
 function readRecords() {
-  return [] as OfferLetterRecord[];
+  return [...SAVED_OFFER_LETTERS];
 }
 
 function writeRecords(_records: OfferLetterRecord[]) {

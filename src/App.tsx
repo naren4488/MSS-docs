@@ -1,11 +1,12 @@
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { FeatureNavigation } from "@/components/FeatureNavigation";
-import { AllOfferLetters, OfferLetterMaker } from "@/features/offer-letter";
+import { AllOfferLetters, ExperienceLetterPage, OfferLetterMaker, SalarySlipPage } from "@/features/offer-letter";
 import { AgreementMaker, AllAgreements } from "@/features/agreement";
 import { PartnerAgreementMaker } from "@/features/partner-agreement";
 import { AllQuotations, QuotationMaker } from "@/features/quotation";
 import { AllHandovers, HandoverMaker } from "@/features/handover";
 import { AllReceipts, ReceiptMaker } from "@/features/receipt";
+import { AllDeliveryChallans, DeliveryChallanMaker } from "@/features/delivery-challan";
 import { AllCompanyProfiles, CompanyProfileMaker } from "@/features/company-profile";
 import { AllEmployeeDirectories, EmployeeDirectoryMaker } from "@/features/employee-directory";
 import { SiteDiagramListPage, SiteDiagramProjectPage } from "@/features/site-diagram";
@@ -22,6 +23,7 @@ export default function App() {
     (location.pathname.startsWith("/quotation") && location.pathname !== "/quotations") ||
     (location.pathname.startsWith("/handover") && location.pathname !== "/handovers") ||
     (location.pathname.startsWith("/receipt") && location.pathname !== "/receipts") ||
+    (location.pathname.startsWith("/delivery-challan") && location.pathname !== "/delivery-challans") ||
     (location.pathname.startsWith("/company-profile") && location.pathname !== "/company-profiles") ||
     (location.pathname.startsWith("/employee-directory") && location.pathname !== "/employees");
 
@@ -32,6 +34,8 @@ export default function App() {
         <Route path="/" element={<Navigate replace to="/offer-letters" />} />
         <Route path="/offer-letter" element={<OfferLetterMaker />} />
         <Route path="/offer-letter/:id" element={<OfferLetterMaker />} />
+        <Route path="/offer-letter/:id/experience" element={<ExperienceLetterPage />} />
+        <Route path="/offer-letter/:id/salary-slip" element={<SalarySlipPage />} />
         <Route path="/offer-letters" element={<AllOfferLetters />} />
         <Route path="/agreement" element={<AgreementMaker />} />
         <Route path="/agreement/:id" element={<AgreementMaker />} />
@@ -46,6 +50,8 @@ export default function App() {
         <Route path="/handovers" element={<AllHandovers />} />
         <Route path="/receipt" element={<ReceiptMaker />} />
         <Route path="/receipts" element={<AllReceipts />} />
+        <Route path="/delivery-challan" element={<DeliveryChallanMaker />} />
+        <Route path="/delivery-challans" element={<AllDeliveryChallans />} />
         <Route path="/company-profile" element={<CompanyProfileMaker />} />
         <Route path="/company-profile/:id" element={<CompanyProfileMaker />} />
         <Route path="/company-profiles" element={<AllCompanyProfiles />} />

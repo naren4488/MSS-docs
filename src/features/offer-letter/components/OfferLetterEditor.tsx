@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { STANDARD_LEAVE_POLICY, STANDARD_WORKING_HOURS } from "../lib/offer-letter-defaults";
 import type { OfferLetterData } from "../types/offer-letter";
 import { BulletListEditor } from "./BulletListEditor";
 import { ImageUploader } from "./ImageUploader";
@@ -57,7 +58,85 @@ export function OfferLetterEditor({ data, onChange }: OfferLetterEditorProps) {
 
   return (
     <div className="stack">
-      <AccordionSection title="Letterhead / Header" helper="This appears on page 1.">
+      <p className="eyebrow">This employee — fill for every letter</p>
+
+      <AccordionSection title="Employee & Offer Details">
+        <div className="field-grid">
+          <div className="field">
+            <label>Employee Name *</label>
+            <input value={data.employeeName} onChange={(event) => update("employeeName", event.target.value)} />
+          </div>
+          <div className="field">
+            <label>Employee ID</label>
+            <input value={data.employeeId} onChange={(event) => update("employeeId", event.target.value)} />
+          </div>
+          <div className="field">
+            <label>Role / Position *</label>
+            <input value={data.role} onChange={(event) => update("role", event.target.value)} />
+          </div>
+          <div className="field">
+            <label>Reference No.</label>
+            <input value={data.referenceNo} onChange={(event) => update("referenceNo", event.target.value)} />
+          </div>
+          <div className="field">
+            <label>Date of Issuance</label>
+            <input type="date" value={data.issuanceDate} onChange={(event) => update("issuanceDate", event.target.value)} />
+          </div>
+          <div className="field">
+            <label>Date of Joining</label>
+            <input type="date" value={data.dateOfJoining} onChange={(event) => update("dateOfJoining", event.target.value)} />
+          </div>
+          <div className="field">
+            <label>Work Location</label>
+            <input value={data.location} onChange={(event) => update("location", event.target.value)} />
+          </div>
+          <div className="field">
+            <label>Reporting To</label>
+            <input value={data.reportingTo} onChange={(event) => update("reportingTo", event.target.value)} />
+          </div>
+          <div className="field">
+            <label>Monthly Salary (in-hand)</label>
+            <input
+              type="number"
+              value={data.monthlySalary}
+              onChange={(event) => update("monthlySalary", Number(event.target.value))}
+            />
+          </div>
+          <div className="field">
+            <label>Offer Validity in Days</label>
+            <input
+              type="number"
+              value={data.offerValidityDays}
+              onChange={(event) => update("offerValidityDays", Number(event.target.value))}
+            />
+          </div>
+          <div className="field full-span">
+            <label>Employee Address</label>
+            <textarea rows={3} value={data.employeeAddress} onChange={(event) => update("employeeAddress", event.target.value)} />
+          </div>
+        </div>
+      </AccordionSection>
+
+      <AccordionSection
+        title="Role & Responsibilities"
+        helper="Role-specific — edit per hire. We can refine templates later by role."
+      >
+        <div className="stack">
+          <div className="field">
+            <label>Role Overview</label>
+            <textarea rows={3} value={data.roleOverview} onChange={(event) => update("roleOverview", event.target.value)} />
+          </div>
+          <BulletListEditor
+            label="Primary Responsibilities"
+            items={data.responsibilityPoints}
+            onChange={(next) => update("responsibilityPoints", next)}
+          />
+        </div>
+      </AccordionSection>
+
+      <p className="eyebrow" style={{ marginTop: 12 }}>Company standard — same for every employee</p>
+
+      <AccordionSection title="Letterhead / Header" helper="This appears on page 1." defaultOpen={false}>
         <ImageUploader label="Company Logo" value={data.company.logoUrl} onChange={(value) => updateCompany("logoUrl", value)} />
         <div className="field-grid">
           <div className="field">
@@ -91,88 +170,42 @@ export function OfferLetterEditor({ data, onChange }: OfferLetterEditorProps) {
         </div>
       </AccordionSection>
 
-      <AccordionSection title="Employee & Role">
+      <AccordionSection title="Employment Terms" defaultOpen={false}>
+        <div className="toggle-row">
+          <span>Working hours &amp; leave as per standard (labour law)</span>
+          <button
+            className={`toggle ${data.standardLeave ? "on" : ""}`}
+            type="button"
+            onClick={() => update("standardLeave", !data.standardLeave)}
+          >
+            <span className="toggle-thumb" />
+          </button>
+        </div>
         <div className="field-grid">
-          <div className="field">
-            <label>Employee Name *</label>
-            <input value={data.employeeName} onChange={(event) => update("employeeName", event.target.value)} />
-          </div>
-          <div className="field">
-            <label>Role / Position *</label>
-            <input value={data.role} onChange={(event) => update("role", event.target.value)} />
-          </div>
-          <div className="field">
-            <label>Date of Issuance</label>
-            <input type="date" value={data.issuanceDate} onChange={(event) => update("issuanceDate", event.target.value)} />
-          </div>
-          <div className="field">
-            <label>Date of Joining</label>
-            <input type="date" value={data.dateOfJoining} onChange={(event) => update("dateOfJoining", event.target.value)} />
-          </div>
           <div className="field full-span">
             <label>Employment Type</label>
             <input value={data.employmentType} onChange={(event) => update("employmentType", event.target.value)} />
           </div>
-          <div className="field">
-            <label>Work Location</label>
-            <input value={data.location} onChange={(event) => update("location", event.target.value)} />
-          </div>
-          <div className="field">
-            <label>Reporting To</label>
-            <input value={data.reportingTo} onChange={(event) => update("reportingTo", event.target.value)} />
-          </div>
-          <div className="field">
-            <label>Monthly Salary</label>
-            <input
-              type="number"
-              value={data.monthlySalary}
-              onChange={(event) => update("monthlySalary", Number(event.target.value))}
-            />
-          </div>
-          <div className="field">
-            <label>Offer Validity in Days</label>
-            <input
-              type="number"
-              value={data.offerValidityDays}
-              onChange={(event) => update("offerValidityDays", Number(event.target.value))}
-            />
-          </div>
           <div className="field full-span">
-            <label>Working Hours</label>
-            <input value={data.workingHours} onChange={(event) => update("workingHours", event.target.value)} />
-          </div>
-          <div className="field full-span">
-            <label>Employee Address</label>
-            <textarea rows={3} value={data.employeeAddress} onChange={(event) => update("employeeAddress", event.target.value)} />
+            <label>Working Hours{data.standardLeave ? " (standard — printed as below)" : ""}</label>
+            {data.standardLeave ? (
+              <input value={STANDARD_WORKING_HOURS} readOnly disabled />
+            ) : (
+              <input value={data.workingHours} onChange={(event) => update("workingHours", event.target.value)} />
+            )}
           </div>
         </div>
         <BulletListEditor
-          label="Salary structure notes (TDS, pay cycle, etc.)"
+          label="Compensation notes"
           items={data.salaryNotes}
           onChange={(next) => update("salaryNotes", next)}
         />
       </AccordionSection>
 
       <AccordionSection
-        title="Role & Responsibilities"
-        helper="Role-specific — edit per hire. We can refine templates later by role."
-      >
-        <div className="stack">
-          <div className="field">
-            <label>Role Overview</label>
-            <textarea rows={3} value={data.roleOverview} onChange={(event) => update("roleOverview", event.target.value)} />
-          </div>
-          <BulletListEditor
-            label="Primary Responsibilities"
-            items={data.responsibilityPoints}
-            onChange={(next) => update("responsibilityPoints", next)}
-          />
-        </div>
-      </AccordionSection>
-
-      <AccordionSection
         title="Signatory"
         helper="Shown in the closing block and on the Company side of Acceptance."
+        defaultOpen={false}
       >
         <div className="field-grid">
           <div className="field">
@@ -194,26 +227,27 @@ export function OfferLetterEditor({ data, onChange }: OfferLetterEditorProps) {
         </div>
       </AccordionSection>
 
-      <AccordionSection title="Policies & Benefits">
-        <BulletListEditor label="Leave Policy" items={data.leavePolicy} onChange={(next) => update("leavePolicy", next)} />
+      <AccordionSection title="Policies & Benefits" defaultOpen={false}>
+        {data.standardLeave ? (
+          <div className="field">
+            <label>Leave Policy (standard — switch it in Employment Terms)</label>
+            <ul className="helper-text" style={{ margin: 0, paddingLeft: 18 }}>
+              {STANDARD_LEAVE_POLICY.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          </div>
+        ) : (
+          <BulletListEditor label="Leave Policy" items={data.leavePolicy} onChange={(next) => update("leavePolicy", next)} />
+        )}
         <BulletListEditor label="Other Benefits" items={data.otherBenefits} onChange={(next) => update("otherBenefits", next)} />
-        <div className="field-grid">
-          <div className="field full-span">
-            <label>Insurance Policy</label>
-            <textarea rows={4} value={data.insuranceCoverage} onChange={(event) => update("insuranceCoverage", event.target.value)} />
-          </div>
-          <div className="field full-span">
-            <label>Insurance Reimbursement Condition</label>
-            <textarea rows={4} value={data.insuranceMinTenure} onChange={(event) => update("insuranceMinTenure", event.target.value)} />
-          </div>
-        </div>
       </AccordionSection>
 
-      <AccordionSection title="Terms & Conditions">
+      <AccordionSection title="Terms & Conditions" defaultOpen={false}>
         <TermsEditor terms={data.terms} onChange={(next) => update("terms", next)} />
       </AccordionSection>
 
-      <AccordionSection title="Settings">
+      <AccordionSection title="Settings" defaultOpen={false}>
         <div className="toggle-grid">
           {[
             ["Show Acceptance Section", "showAcceptance"],

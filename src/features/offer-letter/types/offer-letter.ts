@@ -24,6 +24,10 @@ export interface OfferLetterData {
   templateId?: OfferLetterTemplate;
   company: OfferLetterCompany;
   employeeName: string;
+  /** Optional company employee ID, shown in the appointment summary. */
+  employeeId: string;
+  /** Optional letter reference number, shown under the title. */
+  referenceNo: string;
   employeeAddress: string;
   role: string;
   /** Date this offer letter is issued. */
@@ -42,10 +46,11 @@ export interface OfferLetterData {
   responsibilities?: string;
   roleOverview: string;
   responsibilityPoints: string[];
+  /** Owner's own leave list (used when standardLeave is off). */
   leavePolicy: string[];
+  /** ON: print the labour-law standard leave text instead of leavePolicy. */
+  standardLeave: boolean;
   otherBenefits: string[];
-  insuranceCoverage: string;
-  insuranceMinTenure: string;
   terms: OfferLetterTerm[];
   showAcceptance: boolean;
   showSeal: boolean;
@@ -62,4 +67,16 @@ export interface OfferLetterRecord {
   content: OfferLetterData;
   createdAt: string;
   updatedAt: string;
+}
+
+/** Experience letter for an employee, built on top of their saved offer letter. */
+export interface ExperienceLetterRecord {
+  /** Saved offer letter this experience letter belongs to (name, role, joining date, company). */
+  offerLetterId: string;
+  issueDate: string;
+  /** Empty when the employee is still working with the Company. */
+  lastWorkingDay: string;
+  referenceNo: string;
+  workSummary: string;
+  workPoints: string[];
 }

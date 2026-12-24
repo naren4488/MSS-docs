@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { OFFER_LETTER_TEMPLATES } from "../lib/offer-letter-defaults";
 import { formatRecordDate } from "../lib/offer-letter-formatters";
 import { deleteOfferLetterRecord, listOfferLetters } from "../lib/offer-letter-storage";
+import { getSavedExperienceLetter } from "../lib/saved-offer-letters";
 import { ask } from "@/lib/confirm-dialog";
 
 export function AllOfferLetters() {
@@ -90,6 +91,16 @@ export function AllOfferLetters() {
                 <Link className="primary-button" to={`/offer-letter/${record.id}`}>
                   Open
                 </Link>
+                {getSavedExperienceLetter(record.id) ? (
+                  <Link className="ghost-button" to={`/offer-letter/${record.id}/experience`}>
+                    Experience letter
+                  </Link>
+                ) : null}
+                {record.content.dateOfJoining ? (
+                  <Link className="ghost-button" to={`/offer-letter/${record.id}/salary-slip`}>
+                    Salary slip
+                  </Link>
+                ) : null}
                 <button className="danger-button" type="button" onClick={() => handleDelete(record.id)}>
                   <Trash2 size={16} />
                   Delete

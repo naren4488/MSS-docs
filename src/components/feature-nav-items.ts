@@ -9,6 +9,7 @@ import {
   PhoneCall,
   Receipt,
   ReceiptIndianRupee,
+  Truck,
   Users,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -53,6 +54,13 @@ export const FEATURE_NAV_ITEMS: FeatureNavItem[] = [
     icon: Receipt,
     matchList: (pathname) => pathname === "/receipts",
     matchMaker: (pathname) => pathname.startsWith("/receipt") && pathname !== "/receipts",
+  },
+  {
+    path: "/delivery-challans",
+    label: "Challan",
+    icon: Truck,
+    matchList: (pathname) => pathname === "/delivery-challans",
+    matchMaker: (pathname) => pathname.startsWith("/delivery-challan") && pathname !== "/delivery-challans",
   },
   {
     path: "/handovers",

@@ -10,6 +10,7 @@ import {
   PAGE_WIDTH,
 } from "../constants/sheet-layout";
 import { CompanyLogo, LETTERHEAD_LOGO_WRAP } from "@/components/CompanyLogo";
+import { JOINING_DOCUMENTS, STANDARD_LEAVE_POLICY, STANDARD_WORKING_HOURS } from "../lib/offer-letter-defaults";
 import { filledValue, formatCurrency, formatDate } from "../lib/offer-letter-formatters";
 import { renderRichText } from "../lib/offer-letter-parser";
 import type { OfferLetterData, OfferLetterTerm } from "../types/offer-letter";
@@ -23,6 +24,8 @@ interface PreviewBlock {
   estimate: number;
   node: ReactNode;
   keepWithNext?: boolean;
+  /** Always start this block on a fresh page. */
+  pageBreakBefore?: boolean;
 }
 
 /** Small cushion so minor measure/render drift never clips the last line on a page. */
@@ -96,7 +99,7 @@ function splitTermContent(content: string, maxEstimate = 320): string[] {
   return chunks.length ? chunks : [trimmed];
 }
 
-function Header({ data }: { data: OfferLetterData }) {
+export function Header({ data }: { data: OfferLetterData }) {
   return (
     <div
       style={{
@@ -131,7 +134,7 @@ function Header({ data }: { data: OfferLetterData }) {
   );
 }
 
-function Page({
+export function Page({
   children,
   data,
   pageIndex,
@@ -259,6 +262,12 @@ function createOfferLetterBlocks(data: OfferLetterData, signatory: string): Prev
       node: (
         <div style={{ textAlign: "center", marginBottom: 28 }}>
           <div style={{ fontSize: 20, fontWeight: 700, letterSpacing: 3 }}>OFFER LETTER</div>
+          {data.referenceNo.trim() || data.issuanceDate ? (
+            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, marginTop: 10, color: "#374151" }}>
+              <span>{data.referenceNo.trim() ? `Ref. No.: ${data.referenceNo.trim()}` : ""}</span>
+              <span>Date: {formatDate(data.issuanceDate)}</span>
+            </div>
+          ) : null}
         </div>
       ),
     },
@@ -268,8 +277,10 @@ function createOfferLetterBlocks(data: OfferLetterData, signatory: string): Prev
       node: (
         <div style={{ marginBottom: 16, lineHeight: 1.7 }}>
           <p style={{ margin: "0 0 4px" }}>To,</p>
-          <p style={{ margin: "0 0 4px", fontWeight: 700 }}>{filledValue(data.employeeName)}</p>
-          <p style={{ margin: 0, whiteSpace: "pre-line" }}>{filledValue(data.employeeAddress)}</p>
+          <p style={{ margin: data.employeeAddress?.trim() ? "0 0 4px" : 0, fontWeight: 700 }}>{filledValue(data.employeeName)}</p>
+          {data.employeeAddress?.trim() ? (
+            <p style={{ margin: 0, whiteSpace: "pre-line" }}>{data.employeeAddress}</p>
+          ) : null}
         </div>
       ),
     },
@@ -304,9 +315,14 @@ function createOfferLetterBlocks(data: OfferLetterData, signatory: string): Prev
     },
     {
       key: "details",
-      estimate: 150,
+      estimate: 190,
       node: (
         <div style={{ marginBottom: 14, lineHeight: 1.8 }}>
+          {data.employeeId.trim() ? (
+            <p style={{ margin: "0 0 4px" }}>
+              <strong>Employee ID:</strong> {data.employeeId.trim()}
+            </p>
+          ) : null}
           <p style={{ margin: "0 0 4px" }}>
             <strong>Date of Issuance:</strong> {formatDate(data.issuanceDate)}
           </p>
@@ -322,13 +338,16 @@ function createOfferLetterBlocks(data: OfferLetterData, signatory: string): Prev
             </p>
           ) : null}
           <p style={{ margin: "0 0 4px" }}>
-            <strong>Monthly Salary:</strong> {formatCurrency(data.monthlySalary)}
+            <strong>Monthly Salary (in-hand):</strong> {formatCurrency(data.monthlySalary)}
           </p>
           <p style={{ margin: "0 0 4px" }}>
-            <strong>Working Hours:</strong> {filledValue(data.workingHours)}
+            <strong>Working Hours:</strong> {data.standardLeave ? STANDARD_WORKING_HOURS : filledValue(data.workingHours)}
+          </p>
+          <p style={{ margin: "0 0 4px" }}>
+            <strong>Reporting To:</strong> {filledValue(data.reportingTo)}
           </p>
           <p style={{ margin: 0 }}>
-            <strong>Reporting To:</strong> {filledValue(data.reportingTo)}
+            <strong>Offer Valid Till:</strong> {formatDate(offerValidTill(data.issuanceDate, data.offerValidityDays || 15))}
           </p>
         </div>
       ),
@@ -399,13 +418,14 @@ function createOfferLetterBlocks(data: OfferLetterData, signatory: string): Prev
     {
       key: "policies-heading",
       estimate: 34,
+      pageBreakBefore: true,
       keepWithNext: true,
       node: <h2 style={headingStyle}>COMPANY POLICIES & BENEFITS</h2>,
     },
   ];
 
   const policySections = [
-    { title: "Leave Policy", items: data.leavePolicy },
+    { title: "Leave Policy", items: data.standardLeave ? STANDARD_LEAVE_POLICY : data.leavePolicy },
     { title: "Other Benefits", items: data.otherBenefits },
   ];
 
@@ -429,24 +449,6 @@ function createOfferLetterBlocks(data: OfferLetterData, signatory: string): Prev
   });
 
   blocks.push(
-    {
-      key: "insurance-coverage",
-      estimate: 40 + estimateTextLines(data.insuranceCoverage, 72) * 22,
-      node: (
-        <p style={{ margin: "14px 0 4px", lineHeight: 1.8 }}>
-          <strong>Insurance Policy:</strong> {filledValue(data.insuranceCoverage)}
-        </p>
-      ),
-    },
-    {
-      key: "insurance-tenure",
-      estimate: 40 + estimateTextLines(data.insuranceMinTenure, 72) * 22,
-      node: (
-        <p style={{ margin: "0 0 18px", lineHeight: 1.8 }}>
-          <strong>Insurance Reimbursement Condition:</strong> {filledValue(data.insuranceMinTenure)}
-        </p>
-      ),
-    },
     {
       key: "terms-separator",
       estimate: 20,
@@ -517,7 +519,30 @@ function createOfferLetterBlocks(data: OfferLetterData, signatory: string): Prev
     );
   }
 
+  blocks.push(
+    {
+      key: "annexure-separator",
+      estimate: 20,
+      node: <hr style={separatorStyle} />,
+    },
+    {
+      key: "annexure-heading",
+      estimate: 34,
+      keepWithNext: true,
+      node: <h2 style={headingStyle}>ANNEXURE A — DOCUMENTS TO SUBMIT BEFORE JOINING</h2>,
+    },
+    ...bulletItemBlocks(JOINING_DOCUMENTS, "joining-document"),
+  );
+
   return blocks;
+}
+
+/** Issuance date + validity days, as an ISO date (empty if the issue date is missing). */
+function offerValidTill(issuanceDate: string, days: number): string {
+  const start = new Date(issuanceDate);
+  if (!issuanceDate || Number.isNaN(start.getTime())) return "";
+  start.setDate(start.getDate() + days);
+  return start.toISOString().slice(0, 10);
 }
 
 function blockHeight(heights: Record<string, number>, block: PreviewBlock) {
@@ -532,6 +557,13 @@ function paginateBlocks(blocks: PreviewBlock[], heights: Record<string, number>,
 
   for (const block of blocks) {
     const height = blockHeight(heights, block);
+
+    if (block.pageBreakBefore && currentPage.length > 0) {
+      pages.push(currentPage);
+      currentPage = [];
+      pageUsed = 0;
+      pageLimit = nextCapacity;
+    }
 
     if (currentPage.length > 0 && pageUsed + height > pageLimit) {
       const carryOver: PreviewBlock[] = [];
