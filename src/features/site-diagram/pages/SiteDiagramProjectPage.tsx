@@ -3,6 +3,7 @@ import { getSiteDiagramProject } from "../lib/site-diagram-projects";
 import { AmsonsDiagramPage } from "./AmsonsDiagramPage";
 import { HemanthTanwaniDiagramPage } from "./HemanthTanwaniDiagramPage";
 import { MahadevPlasticDiagramPage } from "./MahadevPlasticDiagramPage";
+import { NewProjectDiagramPage } from "./NewProjectDiagramPage";
 import { MukeshKumawatDiagramPage } from "./MukeshKumawatDiagramPage";
 
 export function SiteDiagramProjectPage() {
@@ -22,6 +23,8 @@ export function SiteDiagramProjectPage() {
       return <MahadevPlasticDiagramPage />;
     case "amsons":
       return <AmsonsDiagramPage />;
+    case "new-project":
+      return <NewProjectDiagramPage />;
     default:
       return <Navigate replace to="/site-diagram" />;
   }

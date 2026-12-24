@@ -45,6 +45,15 @@ export const SITE_DIAGRAM_PROJECTS: SiteDiagramProject[] = [
     status: "ready",
     summary: "One rooftop layout, E–W walk + middle empty gap (locked)",
   },
+  {
+    id: "new-project",
+    name: "New Project",
+    capacityKw: 8,
+    capacityLabel: "8.26 kW",
+    location: "30 × 30 ft roof",
+    status: "draft",
+    summary: "Rooftop with two fibre shades, 14 panels",
+  },
 ];
 
 export function getSiteDiagramProject(id: string): SiteDiagramProject | undefined {

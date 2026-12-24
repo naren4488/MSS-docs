@@ -49,6 +49,8 @@ export type RoofSite = {
   southShadeFt?: number;
   /** Exhaust pads: top-left corner, mm from the west and north walls. */
   pads?: Array<{ x: number; y: number }>;
+  /** Solid structures (sheds, fibre shades, stair rooms): no panels on them, winter shadow cast. */
+  structures?: RoofStructure[];
   /** Adjacent roof directly south of the main roof. */
   annex?: {
     w: number;
@@ -61,6 +63,94 @@ export type RoofSite = {
     panelsPerRow: number;
   };
 };
+
+export type RoofStructure = {
+  /** Top-left corner, mm from the west and north walls, plus size in mm. */
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  heightMm: number;
+  label: string;
+  /** Panels may be mounted on top: the structure and its shadow do not block panels. */
+  panelsOnTop?: boolean;
+};
+
+/** Convex polygon as [x, y] points. */
+export type Polygon = Array<[number, number]>;
+
+function convexHull(points: Polygon): Polygon {
+  const pts = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const cross = (o: [number, number], a: [number, number], b: [number, number]) =>
+    (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const lower: Polygon = [];
+  for (const p of pts) {
+    while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], p) <= 0) lower.pop();
+    lower.push(p);
+  }
+  const upper: Polygon = [];
+  for (const p of [...pts].reverse()) {
+    while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], p) <= 0) upper.pop();
+    upper.push(p);
+  }
+  return [...lower.slice(0, -1), ...upper.slice(0, -1)];
+}
+
+/** Separating-axis test: convex polygon vs axis-aligned rectangle (touching edges do not count). */
+function polygonHitsRect(poly: Polygon, r: Rect): boolean {
+  const rect: Polygon = [
+    [r.x, r.y],
+    [r.x + r.w, r.y],
+    [r.x + r.w, r.y + r.h],
+    [r.x, r.y + r.h],
+  ];
+  const axes: Array<[number, number]> = [
+    [1, 0],
+    [0, 1],
+  ];
+  for (let i = 0; i < poly.length; i += 1) {
+    const [x1, y1] = poly[i];
+    const [x2, y2] = poly[(i + 1) % poly.length];
+    axes.push([-(y2 - y1), x2 - x1]);
+  }
+  for (const [ax, ay] of axes) {
+    const len = Math.hypot(ax, ay);
+    if (len < 1e-9) continue;
+    const project = (pts: Polygon) => {
+      let min = Infinity;
+      let max = -Infinity;
+      for (const [px, py] of pts) {
+        const d = (px * ax + py * ay) / len;
+        min = Math.min(min, d);
+        max = Math.max(max, d);
+      }
+      return [min, max] as const;
+    };
+    const [aMin, aMax] = project(poly);
+    const [bMin, bMax] = project(rect);
+    if (aMax <= bMin + 0.01 || bMax <= aMin + 0.01) return false;
+  }
+  return true;
+}
+
+/** X-range of a convex polygon inside the horizontal band y0..y1 (null if it does not reach the band). */
+function polygonXRangeInBand(poly: Polygon, y0: number, y1: number): { min: number; max: number } | null {
+  let min = Infinity;
+  let max = -Infinity;
+  const take = (x: number) => {
+    min = Math.min(min, x);
+    max = Math.max(max, x);
+  };
+  for (let i = 0; i < poly.length; i += 1) {
+    const [xa, ya] = poly[i];
+    const [xb, yb] = poly[(i + 1) % poly.length];
+    if (ya >= y0 && ya <= y1) take(xa);
+    for (const yy of [y0, y1]) {
+      if ((ya - yy) * (yb - yy) < 0) take(xa + ((yy - ya) / (yb - ya)) * (xb - xa));
+    }
+  }
+  return min === Infinity ? null : { min, max };
+}
 
 export type RoofGeometry = {
   roofW: number;
@@ -90,6 +180,10 @@ export type RoofSiteLayout = {
   emptyStrips: Rect[];
   cylinderR: number;
   cylinders: CylinderBlock[];
+  /** Structures placed on the canvas (same coordinates as panels). */
+  structures: Array<Rect & { heightMm: number; label: string; panelsOnTop: boolean }>;
+  /** Winter shadow polygons of the structures, one per solar hour. */
+  structureShadows: Polygon[];
   /** Row-band sizes N→S, e.g. [2, 2, 2]. */
   bands: number[];
 };
@@ -121,6 +215,13 @@ export type RoofLayoutOptions = {
    * depth is left between the two stacks becomes one empty E–W strip.
    */
   northStack?: StackItem[];
+  /**
+   * Extra single panels, top-left corner in mm from the west / north walls.
+   * Each is placed only if the spot is clear (no panel, structure, walk or shadow).
+   */
+  extraPanels?: Array<{ x: number; y: number; landscape?: boolean; overhang?: boolean }>;
+  /** Pack the east-most segment from the west instead of flush to the east wall. */
+  alignWest?: boolean;
 };
 
 function aabbHitsAabb(a: Rect, b: Rect): boolean {
@@ -173,6 +274,31 @@ export function buildRoofLayout(site: RoofSite, bands: number[], options: RoofLa
     return { n: i + 1, x, y, cx: x + BLOCK_W / 2, cy: y + BLOCK_H / 2 };
   });
   const pads: Rect[] = cylinders.map((c) => ({ x: c.x, y: c.y, w: BLOCK_W, h: BLOCK_H }));
+
+  /** Structures + their swept winter shadows (same 90% cast scale as the exhausts). */
+  const structures = (site.structures ?? []).map((st) => ({
+    x: ox + st.x,
+    y: oy + st.y,
+    w: st.w,
+    h: st.h,
+    heightMm: st.heightMm,
+    label: st.label,
+    panelsOnTop: st.panelsOnTop ?? false,
+  }));
+  const blockingStructures = structures.filter((st) => !st.panelsOnTop);
+  const structureShadows: Polygon[] = blockingStructures.flatMap((st) =>
+    jaipurWinterShadowCasts(st.heightMm).map((cast) => {
+      const dx = cast.dx * SHADOW_SCALE;
+      const dy = cast.dy * SHADOW_SCALE;
+      const corners: Polygon = [
+        [st.x, st.y],
+        [st.x + st.w, st.y],
+        [st.x + st.w, st.y + st.h],
+        [st.x, st.y + st.h],
+      ];
+      return convexHull([...corners, ...corners.map(([px, py]) => [px + dx, py + dy] as [number, number])]);
+    }),
+  );
 
   const nsWalkXs = options.nsWalkXs ?? (geo.pads.length > 0 ? [geo.pads[0].x - PANEL_GAP - WALKWAY] : []);
   const nsWalks: Rect[] = nsWalkXs.map((xMm) => ({ x: ox + xMm, y: oy, w: WALKWAY, h: usableH }));
@@ -259,7 +385,7 @@ export function buildRoofLayout(site: RoofSite, bands: number[], options: RoofLa
     }
   }
 
-  const walls: Rect[] = [...nsWalks, ...ewWalks, ...pads];
+  const walls: Rect[] = [...nsWalks, ...ewWalks, ...pads, ...blockingStructures];
 
   /** Left / right edge of whatever blocks this panel, or null when the spot is clear. */
   const blockingSpan = (panel: Rect): { left: number; right: number } | null => {
@@ -277,6 +403,13 @@ export function buildRoofLayout(site: RoofSite, bands: number[], options: RoofLa
         right = Math.max(right, Math.max(c.cx, c.cx + cast.dx) + cylinderR);
       }
     }
+    for (const poly of structureShadows) {
+      if (!polygonHitsRect(poly, panel)) continue;
+      const range = polygonXRangeInBand(poly, panel.y, panel.y + panel.h);
+      if (!range) continue;
+      left = Math.min(left, range.min);
+      right = Math.max(right, range.max);
+    }
     return left === Infinity ? null : { left, right };
   };
 
@@ -291,7 +424,7 @@ export function buildRoofLayout(site: RoofSite, bands: number[], options: RoofLa
     segments.push({ left: segLeft, right: walk.x, eastFlush: false });
     segLeft = walk.x + walk.w + (i < sortedWalks.length - 1 ? PANEL_GAP : 0);
   });
-  segments.push({ left: segLeft, right: ox + roofW, eastFlush: true });
+  segments.push({ left: segLeft, right: ox + roofW, eastFlush: !options.alignWest });
 
   const mainRows = [
     ...rowYs.map((ry) => ({ y: ry, w: PANEL_SHORT, h: PANEL_LONG })),
@@ -332,8 +465,15 @@ export function buildRoofLayout(site: RoofSite, bands: number[], options: RoofLa
   }
 
   /** Landscape panels tucked into the hole above / below chosen exhausts. */
-  const clearSpot = (x: number, yy: number, w: number, h: number) => {
+  const clearSpot = (x: number, yy: number, w: number, h: number, overhang = false) => {
     const panel = { x, y: yy, w, h };
+    if (overhang) {
+      /** Past the E / W walls is allowed; still inside N–S and clear of panels / obstacles. */
+      if (yy < oy || yy + h > oy + usableH) return false;
+      const padded = { x: x - PANEL_GAP + 0.01, y: yy - PANEL_GAP + 0.01, w: w + PANEL_GAP * 2 - 0.02, h: h + PANEL_GAP * 2 - 0.02 };
+      if (roofPanels.some((p) => aabbHitsAabb(padded, p))) return false;
+      return blockingSpan(panel) === null;
+    }
     const padded = { x: x - PANEL_GAP + 0.01, y: yy - PANEL_GAP + 0.01, w: w + PANEL_GAP * 2 - 0.02, h: h + PANEL_GAP * 2 - 0.02 };
     if (x < ox || x + w > ox + roofW || yy < oy || yy + h > oy + usableH) return false;
     if (roofPanels.some((p) => aabbHitsAabb(padded, p))) return false;
@@ -373,6 +513,14 @@ export function buildRoofLayout(site: RoofSite, bands: number[], options: RoofLa
       place(ys);
     }
   }
+  for (const extra of options.extraPanels ?? []) {
+    const pw = extra.landscape ? PANEL_LONG : PANEL_SHORT;
+    const ph = extra.landscape ? PANEL_SHORT : PANEL_LONG;
+    const px = ox + extra.x;
+    const py = oy + extra.y;
+    if (!clearSpot(px, py, pw, ph, extra.overhang)) throw new Error(`Extra panel at ${extra.x}, ${extra.y} is blocked`);
+    roofPanels.push({ x: px, y: py, w: pw, h: ph });
+  }
   roofPanels.sort((p, q) => p.y - q.y || p.x - q.x);
 
   const rowStatsMap = new Map<number, { y: number; h: number; count: number }>();
@@ -384,7 +532,21 @@ export function buildRoofLayout(site: RoofSite, bands: number[], options: RoofLa
   }
   const rowStats = [...rowStatsMap.values()].sort((a, b) => a.y - b.y);
 
-  return { site: geo, roofPanels, rowStats, ewWalks, nsWalks, annex, annexWalks, emptyStrips, cylinderR, cylinders, bands };
+  return {
+    site: geo,
+    roofPanels,
+    rowStats,
+    ewWalks,
+    nsWalks,
+    annex,
+    annexWalks,
+    emptyStrips,
+    cylinderR,
+    cylinders,
+    structures,
+    structureShadows,
+    bands,
+  };
 }
 
 /** Most portrait rows that fit in the usable depth with no E–W walk. */

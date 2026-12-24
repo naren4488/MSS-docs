@@ -16,7 +16,17 @@ type Props = {
   layout: RoofSiteLayout;
   idPrefix: string;
   ariaLabel?: string;
+  /** Label roof / structure sizes in feet (with mm) instead of mm. */
+  units?: "mm" | "ft";
+  /** Draw the structures' winter shadows (default true). */
+  showStructureShadows?: boolean;
 };
+
+/** "12 ft · 3658 mm" — feet to one decimal, trailing .0 dropped. */
+function formatFtMm(mm: number): string {
+  const ft = Math.round((mm / 304.8) * 10) / 10;
+  return `${Number.isInteger(ft) ? ft : ft.toFixed(1)} ft · ${Math.round(mm)} mm`;
+}
 
 type Rect = { x: number; y: number; w: number; h: number };
 
@@ -59,7 +69,8 @@ function WalkStrip({ rect }: { rect: Rect }) {
   );
 }
 
-export function RoofSiteDiagramSvg({ layout, idPrefix, ariaLabel }: Props) {
+export function RoofSiteDiagramSvg({ layout, idPrefix, ariaLabel, units = "mm", showStructureShadows = true }: Props) {
+  const fmt = units === "ft" ? formatFtMm : formatMm;
   const { roofW: ROOF_W, roofH: ROOF_H, totalH: TOTAL_H, sitePad: SITE_PAD, southShade, southShadeFt } = layout.site;
   const pad = SITE_PAD;
   const ox = pad;
@@ -204,7 +215,7 @@ export function RoofSiteDiagramSvg({ layout, idPrefix, ariaLabel }: Props) {
         strokeWidth={halo}
         paintOrder="stroke"
       >
-        {annex ? "Main roof" : "Rooftop"} · {formatMm(ROOF_W)} × {formatMm(ROOF_H)}
+        {annex ? "Main roof" : "Rooftop"} · {fmt(ROOF_W)} × {fmt(ROOF_H)}
       </text>
 
       {annex ? (
@@ -236,7 +247,7 @@ export function RoofSiteDiagramSvg({ layout, idPrefix, ariaLabel }: Props) {
           x1={ox}
           x2={ox + ROOF_W}
           y={oy + ROOF_H + pad * 0.18}
-          label={formatMm(ROOF_W)}
+          label={fmt(ROOF_W)}
           fontSize={fsDim}
           tick={tick}
           halo={halo}
@@ -247,14 +258,15 @@ export function RoofSiteDiagramSvg({ layout, idPrefix, ariaLabel }: Props) {
         x={ox + ROOF_W + pad * 0.28}
         y1={oy}
         y2={oy + ROOF_H}
-        label={formatMm(ROOF_H)}
+        label={fmt(ROOF_H)}
         fontSize={fsDim}
         tick={tick}
         halo={halo}
         labelSide="end"
       />
 
-      <g clipPath={`url(#${roofClipId})`}>
+      {/* Not clipped: a row may deliberately overhang the parapet (New Project). */}
+      <g>
         {roofPanels.map((panel, index) => (
           <SolarPanel
             key={`${idPrefix}-panel-${index}`}
@@ -297,6 +309,111 @@ export function RoofSiteDiagramSvg({ layout, idPrefix, ariaLabel }: Props) {
           ) : null}
         </g>
       ))}
+
+      {/* Structures (sheds, fibre shades): winter shadows, outline, label, size and gaps to the walls. */}
+      {showStructureShadows ? (
+        <g className="site-diagram-shadows" clipPath={`url(#${roofClipId})`}>
+          {layout.structureShadows.map((poly, i) => (
+            <polygon key={`${idPrefix}-st-shadow-${i}`} points={poly.map(([px, py]) => `${px},${py}`).join(" ")} />
+          ))}
+        </g>
+      ) : null}
+      {layout.structures.map((st, i) => {
+        const cx = st.x + st.w / 2;
+        const cy = st.y + st.h / 2;
+        const fsSt = Math.min(fsDim, st.w * 0.09);
+        const toWest = st.x - ox;
+        const toEast = ox + ROOF_W - (st.x + st.w);
+        const toSouth = oy + ROOF_H - (st.y + st.h);
+        const inset = Math.min(st.w, st.h) * 0.12;
+        return (
+          <g key={`${idPrefix}-structure-${i}`}>
+            <rect className="site-diagram-inner" x={st.x} y={st.y} width={st.w} height={st.h} />
+            <text
+              className="site-diagram-area-label"
+              x={cx}
+              y={cy - fsSt * 0.7}
+              textAnchor="middle"
+              dominantBaseline="middle"
+              fontSize={fsSt}
+              stroke="#ffffff"
+              strokeWidth={halo}
+              paintOrder="stroke"
+            >
+              {st.label}
+            </text>
+            <text
+              className="site-diagram-area-label"
+              x={cx}
+              y={cy + fsSt * 0.7}
+              textAnchor="middle"
+              dominantBaseline="middle"
+              fontSize={fsSt * 0.9}
+              stroke="#ffffff"
+              strokeWidth={halo}
+              paintOrder="stroke"
+            >
+              Height {fmt(st.heightMm)}
+            </text>
+            <DimensionH
+              x1={st.x}
+              x2={st.x + st.w}
+              y={st.y + inset}
+              label={fmt(st.w)}
+              fontSize={fsSt * 0.85}
+              tick={tick * 0.85}
+              halo={halo}
+              labelSide="below"
+            />
+            <DimensionV
+              x={st.x + inset}
+              y1={st.y}
+              y2={st.y + st.h}
+              label={st.h > st.w * 1.2 ? fmt(st.h) : ""}
+              fontSize={fsSt * 0.85}
+              tick={tick * 0.85}
+              halo={halo}
+              labelSide="end"
+            />
+            {toEast > 1 ? (
+              <DimensionH
+                x1={st.x + st.w}
+                x2={ox + ROOF_W}
+                y={cy}
+                label={fmt(toEast)}
+                fontSize={fsDim}
+                tick={tick}
+                halo={halo}
+                labelSide="above"
+              />
+            ) : null}
+            {toWest > 1 ? (
+              <DimensionH
+                x1={ox}
+                x2={st.x}
+                y={oy + ROOF_H - Math.min(toSouth, st.h) / 2}
+                label={fmt(toWest)}
+                fontSize={fsDim}
+                tick={tick}
+                halo={halo}
+                labelSide="above"
+              />
+            ) : null}
+            {toSouth > 1 ? (
+              <DimensionV
+                x={toWest > 1 ? st.x + st.w * 0.5 : st.x + st.w * 0.25}
+                y1={st.y + st.h}
+                y2={oy + ROOF_H}
+                label={fmt(toSouth)}
+                fontSize={fsDim}
+                tick={tick}
+                halo={halo}
+                labelSide={toWest > 1 ? "start" : "end"}
+              />
+            ) : null}
+          </g>
+        );
+      })}
 
       {emptyStrips.map((strip, i) => (
         <g key={`${idPrefix}-empty-${i}`}>
