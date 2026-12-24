@@ -44,6 +44,7 @@ export const PROJECT_TABLE_HEADERS = [
   "CASH DUE FROM CLIENT",
   "Cash due to MSS",
   "Total Due to MSS",
+  "Reason for due",
   "TOTAL Payment recieved",
   "Login Date",
   "Final file Ready Or NOT",
@@ -67,6 +68,9 @@ export const PARTNER_ONLY_PROJECT_COLUMNS = new Set<string>([
   "Partner commission",
   "Payment with partner",
 ]);
+
+/** Our-projects-only sheet columns — only the five Our registers have them. */
+export const OUR_ONLY_PROJECT_COLUMNS = new Set<string>(["Reason for due"]);
 
 /** Partner columns shown on Shripal sites (Our-style table + this one extra). */
 export const SHRIPAL_VISIBLE_PARTNER_COLUMNS = new Set<string>(["Payment with partner"]);
@@ -588,6 +592,9 @@ export function getVisibleColumnIndices(
     if (isHiddenFromMainProjectTable(header, scope)) {
       return [];
     }
+    if (OUR_ONLY_PROJECT_COLUMNS.has(header) && !isOurStyleProjectsScope(scope)) {
+      return [];
+    }
     if (PARTNER_ONLY_PROJECT_COLUMNS.has(header)) {
       if (scope === "partner" || scope === "ajay" || scope === "satyanarayan" || scope === "rjgreen") {
         return [index];
@@ -746,6 +753,7 @@ export function mapSheetRowToProjectRow(
     sheetCell(headers, row, ["CASH DUE FROM CLIENT", "CASH DUE", "Cash due"]),
     cashDueToMss,
     totalDueToMss,
+    sheetCell(headers, row, ["REASON FOR DUE", "Reason for due", "Reason For Due"]),
     sheetCell(headers, row, [
       "TOTAL Payment recieved",
       "TOTAL PAYMENT RECIVED",
