@@ -1562,3 +1562,44 @@
   color: var(--asw-navy);
   border: 1px solid var(--asw-yellow);
 }
+
+/* ── Stock items sheet (Excel viewer) ── */
+.asw-sheet-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.asw-sheet-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.asw-sheet-tabs .asw-segment-btn { display: inline-flex; align-items: center; gap: 6px; }
+.asw-sheet-download { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--asw-purple); text-decoration: none; }
+.asw-sheet-download:hover { text-decoration: underline; }
+.asw-sheet-filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.asw-sheet-filters input[type="search"], .asw-sheet-filters select {
+  height: 34px; border: 1px solid var(--asw-line); border-radius: 8px; padding: 0 10px; font: inherit; font-size: 13px; background: #fff; min-width: 0;
+}
+.asw-sheet-filters input[type="search"] { flex: 1 1 220px; }
+.asw-sheet-check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+.asw-sheet-legend { margin: 0; }
+.asw-sheet-key { padding: 0 5px; border-radius: 4px; }
+.asw-sheet-key--yellow { background: var(--asw-yellow); }
+.asw-sheet-key--na { color: var(--asw-gray); font-style: italic; border: 1px solid var(--asw-line); }
+.asw-sheet-key--extra { background: var(--asw-purple); color: #fff; }
+.asw-sheet-scroll { overflow: auto; max-height: 70vh; border: 1px solid var(--asw-line); border-radius: 10px; background: var(--asw-card); max-width: 100%; }
+.asw-sheet-table { border-collapse: separate; border-spacing: 0; font-size: 12.5px; }
+.asw-sheet-table th, .asw-sheet-table td {
+  border-right: 1px solid var(--asw-line); border-bottom: 1px solid var(--asw-line);
+  padding: 6px 8px; text-align: left; vertical-align: top; white-space: pre-wrap; max-width: 320px; min-width: 70px;
+}
+.asw-sheet-table thead th { position: sticky; top: 0; z-index: 2; background: var(--asw-navy); color: #fff; font-family: "Poppins", sans-serif; font-weight: 600; cursor: help; }
+.asw-sheet-table thead tr.asw-sheet-rule th { position: static; background: #fff; color: var(--asw-navy); font-weight: 500; font-size: 11px; line-height: 1.3; cursor: default; }
+.asw-sheet-scroll--items th, .asw-sheet-scroll--items td { min-width: 120px; }
+.asw-sheet-scroll--items .asw-sheet-sticky { min-width: 210px; }
+.asw-sheet-table thead th.asw-sheet-extra { background: var(--asw-purple); }
+.asw-sheet-table thead tr.asw-sheet-rule th.asw-sheet-extra { background: var(--asw-purple-tint); }
+.asw-sheet-table th.asw-sheet-yellow, .asw-sheet-table td.asw-sheet-yellow { background: var(--asw-yellow) !important; color: var(--asw-navy); }
+.asw-sheet-table td.asw-sheet-na { color: var(--asw-gray); font-style: italic; text-align: center; }
+.asw-sheet-table .asw-sheet-sticky { position: sticky; left: 0; z-index: 1; background: #fff; min-width: 200px; box-shadow: 1px 0 0 var(--asw-line); }
+.asw-sheet-table thead th.asw-sheet-sticky { z-index: 3; background: var(--asw-navy); }
+.asw-sheet-table thead tr.asw-sheet-rule th.asw-sheet-sticky { position: sticky; background: #fff; }
+.asw-sheet-table tbody tr:hover td { background: var(--asw-purple-tint); }
+.asw-sheet-table td.asw-sheet-title { font-family: "Poppins", sans-serif; font-size: 16px; font-weight: 700; color: var(--asw-navy); }
+@media (max-width: 640px) {
+  .asw-sheet-scroll--items .asw-sheet-sticky { min-width: 140px; max-width: 160px; }
+  .asw-sheet-scroll { max-height: 75vh; }
+}

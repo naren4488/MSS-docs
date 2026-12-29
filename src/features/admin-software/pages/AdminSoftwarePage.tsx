@@ -1,16 +1,18 @@
 import { useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
-import { ClipboardCheck, LayoutGrid, MonitorCog } from "lucide-react";
+import { ClipboardCheck, FileSpreadsheet, LayoutGrid, MonitorCog } from "lucide-react";
 import { StatusTab } from "../components/StatusTab";
 import { TestingTab } from "../components/TestingTab";
+import { StockSheetTab } from "../components/StockSheetTab";
 import { buildStatusDoc, buildTestingDoc } from "../lib/doc-models";
 import "../admin-software.css";
 
-type TabKey = "status" | "testing";
+type TabKey = "status" | "testing" | "stock";
 
 export function AdminSoftwarePage() {
   const [params, setParams] = useSearchParams();
-  const tab: TabKey = params.get("tab") === "testing" ? "testing" : "status";
+  const raw = params.get("tab");
+  const tab: TabKey = raw === "testing" || raw === "stock" ? raw : "status";
   const statusDoc = useMemo(() => buildStatusDoc(), []);
   const testingDoc = useMemo(() => buildTestingDoc(), []);
 
@@ -32,7 +34,7 @@ export function AdminSoftwarePage() {
           </p>
           <h1>Admin Software</h1>
           <p className="muted-text" style={{ marginBottom: 0 }}>
-            Where the Mahi Solar admin app stands: every module and its review, and what to test.
+            Where the Mahi Solar admin app stands: every module and its review, what to test, and the stock items sheet.
           </p>
         </div>
       </div>
@@ -58,9 +60,19 @@ export function AdminSoftwarePage() {
           <ClipboardCheck size={16} aria-hidden />
           Testing report
         </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === "stock"}
+          className={`mss-sites-scope-tab${tab === "stock" ? " mss-sites-scope-tab--active" : ""}`}
+          onClick={() => select("stock")}
+        >
+          <FileSpreadsheet size={16} aria-hidden />
+          Stock items
+        </button>
       </div>
 
-      {tab === "status" ? <StatusTab doc={statusDoc} /> : <TestingTab doc={testingDoc} />}
+      {tab === "status" ? <StatusTab doc={statusDoc} /> : tab === "testing" ? <TestingTab doc={testingDoc} /> : <StockSheetTab />}
     </div>
   );
 }

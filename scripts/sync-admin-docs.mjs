@@ -1,6 +1,6 @@
 // Copies the admin app's status and testing docs into this site (Admin Software tab).
 // Run after those docs change:  npm run sync:admin-docs
-import { readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -19,4 +19,12 @@ for (const name of files) {
     .replace(/`[6-9]\d{9}`/g, "(test login)");
   writeFileSync(resolve(target, name), text);
   console.log(`synced ${name} (${text.split("\n").length} lines)`);
+}
+
+// Stock items sheet (29 Nov 2026): the Excel file itself, shown on the "Stock items" tab.
+for (const name of ["STOCK_ITEMS_COLUMNS.xlsx"]) {
+  const from = resolve(source, name);
+  if (!existsSync(from)) continue;
+  copyFileSync(from, resolve(target, name));
+  console.log(`synced ${name}`);
 }
