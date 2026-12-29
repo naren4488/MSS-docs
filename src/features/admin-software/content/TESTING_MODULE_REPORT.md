@@ -1,6 +1,13 @@
 # Module status and testing report
 
-**Updated:** 29 Nov 2026 (Survey drawer + A4 letterhead print: `hr/sv_print.sh` 16/16, `pw/sv_print_ui.mjs` 16/16 at 1440 and 390. Site survey with the System, print, signed pages, 0274: new `hr/sv_print.sh` 15/15 and `pw/sv_print_ui.mjs` 10/10 at 1440 and 390. Required details on stock items, 0273: new `hr/sr_required.sh` 21/21 and `pw/sr_ui.mjs` 14/14 at 1440 and 390. Docs only: the items plan became the feature guide `docs/ITEMS_KITS_SITE_CHECKLIST.md`, which has a Tests section listing every suite for the feature. No code change, no test run.
+**Updated:** 29 Dec 2026 (cable matching + CCA: `hr/ck_checklist.sh` 33/33). Earlier: 29 Nov 2026 (Survey drawer + A4 letterhead print: `hr/sv_print.sh` 16/16, `pw/sv_print_ui.mjs` 16/16 at 1440 and 390. Site survey with the System, print, signed pages, 0274: new `hr/sv_print.sh` 15/15 and `pw/sv_print_ui.mjs` 10/10 at 1440 and 390. Required details on stock items, 0273: new `hr/sr_required.sh` 21/21 and `pw/sr_ui.mjs` 14/14 at 1440 and 390. Docs only: the items plan became the feature guide `docs/ITEMS_KITS_SITE_CHECKLIST.md`, which has a Tests section listing every suite for the feature. No code change, no test run.
+
+Cable variants + CCA (29 Dec):
+- `hr/ck_checklist.sh` 33/33. New CK30: System 2 core 4 sq mm aluminium armoured takes the aluminium armoured cable over a copper one and a plain one, description "… 2 core AC cable aluminium armoured"; CK31 copper, not armoured → the copper cable; CK32 4 core → no 2 core cable taken (pick a stock item); CK33 copper clad aluminium → the CCA cable, written "CCA".
+- Re-run: `sr_required` 21/21, `sp_spec` 20/20, `m_sysmat` 16/16, `kt_kits` 18/18, `sv_forms` 18/18.
+- Printed text checked: earthing wire "6 sq mm copper clad aluminium (CCA) wire (Indo)" and Hindi "कॉपर क्लैड एल्युमिनियम (CCA)"; AC cable "Polycab 2 Core 4 sq mm Copper clad aluminium (CCA) Armoured Cable". `pw/sm_system_material_ui.mjs` S07 updated to the new text.
+- Stock form in the browser at 1440 and 390: conductor options Copper / Aluminium / Copper clad aluminium (CCA); name suggested "AC cable 2 core 4 sq mm CCA armoured"; no sideways scroll, no page errors.
+- Test helpers: `hr/lib.sh` now reads its folder from `MSS_TEST_HOME` (old scratch path kept as the fallback; that folder had been cleared).
 
 Survey drawer and A4 letterhead print (29 Nov):
 - `hr/sv_print.sh` 16/16 (new SP03b: A4 page, letterhead name, GST, vendor line, page counter, client acknowledgment).
