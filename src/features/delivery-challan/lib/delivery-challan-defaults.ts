@@ -38,6 +38,11 @@ function today() {
   return new Date().toISOString().slice(0, 10);
 }
 
+/** Company round seal (from the stamp photo of 30 Dec 2026, background removed). */
+export const MSS_SEAL_URL = "/assets/mss-seal.png";
+/** Signature for the company box (photo of 30 Dec 2026, background removed). */
+export const MSS_SIGNATURE_URL = "/assets/mss-signature.png";
+
 export function mssCompany(): AgreementCompany {
   return {
     name: "Mahi Solar Solution Private Limited",
@@ -64,7 +69,7 @@ function emptyParty(): ChallanParty {
 export function createDeliveryChallanData(): DeliveryChallanData {
   const firm = mssCompany();
   return {
-    challanNo: "001004",
+    challanNo: "",
     challanDate: today(),
     purpose: "Transfer to warehouse",
     notForSale: true,
@@ -87,9 +92,11 @@ export function createDeliveryChallanData(): DeliveryChallanData {
     driverPhone: "",
     transporterName: "",
     transporterGstin: "",
-    ewayBillNo: "167700",
+    ewayBillNo: "",
     items: [{ ...newChallanItem(), description: "Solar Panels", hsn: "85414300", quantity: "50", unit: "Nos" }],
     showValues: false,
+    showSeal: true,
+    showSignature: true,
     remarks: "",
     company: firm,
   };

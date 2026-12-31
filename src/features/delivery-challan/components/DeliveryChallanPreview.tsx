@@ -3,7 +3,7 @@ import { CompanyLogo, LETTERHEAD_LOGO_WRAP } from "@/components/CompanyLogo";
 import { PAGE_HEIGHT, PAGE_SIDE_PADDING, PAGE_WIDTH } from "@/features/offer-letter/constants/sheet-layout";
 import { filledValue, formatDate } from "@/features/offer-letter/lib/offer-letter-formatters";
 import { amountInWords } from "@/features/receipt/lib/receipt-defaults";
-import { itemValue, parseNumber, purposeNote } from "../lib/delivery-challan-defaults";
+import { MSS_SEAL_URL, MSS_SIGNATURE_URL, itemValue, parseNumber, purposeNote } from "../lib/delivery-challan-defaults";
 import type { ChallanItem, ChallanParty, DeliveryChallanData } from "../types/delivery-challan";
 
 const NAVY = "#152036";
@@ -310,7 +310,26 @@ export function DeliveryChallanPreview({ data }: { data: DeliveryChallanData }) 
                   ].map((box) => (
                     <div key={box.title} style={{ border: `1px solid ${RULE}`, display: "flex", flexDirection: "column", minHeight: 108 }}>
                       <div style={{ ...boxLabel, fontSize: 8.5 }}>{box.title}</div>
-                      <div style={{ flex: 1 }} />
+                      <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                        {box.title.startsWith("For ") && (data.showSeal || data.showSignature) ? (
+                          <div style={{ position: "relative", width: 150, height: 92, margin: "4px 0" }}>
+                            {data.showSeal ? (
+                              <img
+                                src={MSS_SEAL_URL}
+                                alt="Company seal"
+                                style={{ position: "absolute", left: "50%", top: 4, width: 84, height: 84, transform: "translateX(-50%)", objectFit: "contain", opacity: 0.92 }}
+                              />
+                            ) : null}
+                            {data.showSignature ? (
+                              <img
+                                src={MSS_SIGNATURE_URL}
+                                alt="Signature"
+                                style={{ position: "absolute", left: "50%", top: 22, width: 128, transform: "translateX(-50%)", objectFit: "contain" }}
+                              />
+                            ) : null}
+                          </div>
+                        ) : null}
+                      </div>
                       <div style={{ borderTop: `1px solid ${RULE}`, margin: "0 9px", padding: "5px 0 7px", fontSize: 10 }}>
                         {box.lines.filter(Boolean).map((line, index) => (
                           <div key={line} style={{ fontWeight: index === 0 ? 700 : 400, color: index === 0 ? "#111827" : MUTED }}>

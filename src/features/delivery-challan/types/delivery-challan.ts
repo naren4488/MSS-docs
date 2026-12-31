@@ -50,6 +50,10 @@ export interface DeliveryChallanData {
   ewayBillNo: string;
   items: ChallanItem[];
   showValues: boolean;
+  /** MSS round seal in the "For company" signature box. */
+  showSeal: boolean;
+  /** Director's signature over the seal. */
+  showSignature: boolean;
   remarks: string;
   company: AgreementCompany;
 }

@@ -147,6 +147,8 @@ export function DeliveryChallanEditor({ data, onChange }: DeliveryChallanEditorP
           </div>
         </div>
         <Toggle label='Show "NOT FOR SALE" stamp' on={data.notForSale} onToggle={() => update("notForSale", !data.notForSale)} />
+        <Toggle label="Put company seal" on={data.showSeal} onToggle={() => update("showSeal", !data.showSeal)} />
+        <Toggle label="Put signature" on={data.showSignature} onToggle={() => update("showSignature", !data.showSignature)} />
       </AccordionSection>
 
       <AccordionSection title="Ship to (consignee)" helper="Where the material is going." defaultOpen>

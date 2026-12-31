@@ -1,16 +1,23 @@
 import { useMemo, useState } from "react";
-import { useBeforeUnload, useNavigate } from "react-router-dom";
+import { useBeforeUnload, useNavigate, useParams } from "react-router-dom";
 import { MakerStickyTopbar } from "@/components/MakerStickyTopbar";
 import { documentDownloadName } from "@/lib/document-filename";
 import { ask } from "@/lib/confirm-dialog";
 import { DeliveryChallanEditor } from "../components/DeliveryChallanEditor";
 import { DeliveryChallanPreview } from "../components/DeliveryChallanPreview";
 import { createDeliveryChallanData } from "../lib/delivery-challan-defaults";
+import { getSavedDeliveryChallan } from "../lib/saved-delivery-challans";
 import type { DeliveryChallanData } from "../types/delivery-challan";
 
 export function DeliveryChallanMaker() {
   const navigate = useNavigate();
-  const initialData = useMemo(() => createDeliveryChallanData(), []);
+  const { id } = useParams();
+  const startData = () => {
+    const saved = getSavedDeliveryChallan(id);
+    return saved ? { ...saved.data, items: saved.data.items.map((item) => ({ ...item })) } : createDeliveryChallanData();
+  };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const initialData = useMemo(startData, [id]);
   const [data, setData] = useState<DeliveryChallanData>(initialData);
   const [viewMode, setViewMode] = useState<"split" | "editor" | "preview">("split");
   const [savedSnapshot, setSavedSnapshot] = useState(JSON.stringify(initialData));
@@ -51,7 +58,7 @@ export function DeliveryChallanMaker() {
 
   async function handleReset() {
     if (!(await ask("Reset this challan? Your edits will be lost."))) return;
-    const next = createDeliveryChallanData();
+    const next = startData();
     setData(next);
     setSavedSnapshot(JSON.stringify(next));
   }

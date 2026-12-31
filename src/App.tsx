@@ -51,6 +51,7 @@ export default function App() {
         <Route path="/receipt" element={<ReceiptMaker />} />
         <Route path="/receipts" element={<AllReceipts />} />
         <Route path="/delivery-challan" element={<DeliveryChallanMaker />} />
+        <Route path="/delivery-challan/:id" element={<DeliveryChallanMaker key={location.pathname} />} />
         <Route path="/delivery-challans" element={<AllDeliveryChallans />} />
         <Route path="/company-profile" element={<CompanyProfileMaker />} />
         <Route path="/company-profile/:id" element={<CompanyProfileMaker />} />
