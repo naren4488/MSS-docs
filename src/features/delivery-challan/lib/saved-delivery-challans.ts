@@ -35,6 +35,7 @@ export const SAVED_DELIVERY_CHALLANS: readonly SavedDeliveryChallan[] = [
   { id: "001005", label: "Jodhpur 2GW plant → Warehouse", data: jodhpurToWarehouse("001005", "2026-12-26", "167700") },
   { id: "001006", label: "Jodhpur 2GW plant → Warehouse", data: jodhpurToWarehouse("001006", "2026-12-28", "167700") },
   { id: "001007", label: "Jodhpur 2GW plant → Warehouse", data: jodhpurToWarehouse("001007", "2026-12-31", "167700", "RJ06GD1214", 55) },
+  { id: "001008", label: "Jodhpur 2GW plant → Warehouse", data: jodhpurToWarehouse("001008", "2027-01-01", "167700", "RJ14GV7994") },
 ];
 
 export function getSavedDeliveryChallan(id: string | undefined): SavedDeliveryChallan | undefined {
